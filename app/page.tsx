@@ -1,78 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, Cctv, Check, ChevronRight, Headphones, Laptop, LockKeyhole,
-  MonitorSmartphone, RefreshCw, ServerCog, ShieldCheck, Wifi, Wrench,
+  ArrowRight, ArrowUpRight, BadgeCheck, Cctv, ChevronRight, Headphones, Layers, MonitorSmartphone, ServerCog, ShieldCheck,
+  Wrench, MessagesSquare,
 } from "lucide-react";
 import { ContactBand, SectionHead } from "@/components/site/blocks";
 import { LegacyHashRedirect } from "@/components/site/legacy-hash-redirect";
+import { SolutionsCarousel } from "@/components/site/solutions-carousel";
 import { WhatsAppLink } from "@/components/site/whatsapp-link";
-import { areas, differentials, featuredProject, processSteps } from "@/lib/catalog";
+import { differentials, featuredCase, founderCertifications, solutionCategories, technologies } from "@/lib/catalog";
 import { messages } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: { absolute: "AtuaTI | Sites, marketing e suporte de TI para pequenas empresas" },
+  title: { absolute: "AtuaTI | Sites, marketing, suporte de TI e segurança eletrônica para pequenas empresas" },
   description:
-    "Criamos sites e campanhas para atrair clientes e cuidamos dos sistemas, computadores e redes da sua equipe. Atendimento presencial em São Paulo e região, e remoto.",
+    "Criamos sites e gerenciamos anúncios, cuidamos dos computadores, sistemas e redes da sua equipe e instalamos soluções de segurança eletrônica. São Paulo e região.",
   alternates: { canonical: "/" },
 };
 
-/** Linhas do painel ilustrativo (componente da primeira versão do site). */
+/** Painel ilustrativo da abertura: as três áreas da AtuaTI. */
 const opsRows = [
-  { icon: Laptop, label: "Computadores", status: "Assistidos" },
-  { icon: Wifi, label: "Rede e Wi-Fi", status: "Organizados" },
-  { icon: RefreshCw, label: "Sistemas", status: "Atualizados" },
-  { icon: LockKeyhole, label: "Dados e acessos", status: "Protegidos" },
+  { icon: MonitorSmartphone, label: "Sites e marketing", detail: "Site, Google e anúncios", status: "Visível" },
+  { icon: Headphones, label: "Suporte de TI", detail: "Computadores, sistemas e redes", status: "Em ordem" },
+  { icon: Cctv, label: "Segurança eletrônica", detail: "Câmeras, alarmes e acesso", status: "Protegido" },
 ];
 
-const benefitIcons = [Headphones, Wrench, ServerCog];
-
-const serviceCards = [
-  {
-    icon: MonitorSmartphone,
-    title: areas.sites.name,
-    text: "Crie um site para seu negócio, apareça no Google e divulgue seus serviços com anúncios.",
-    highlights: ["Criação de sites", "Perfil da Empresa no Google", "Gestão de tráfego pago"],
-    main: { label: "Conhecer sites e marketing", href: areas.sites.href },
-  },
-  {
-    icon: Headphones,
-    title: areas.support.name,
-    text: "Resolva problemas com computadores, sistemas e redes. Escolha entre atendimento avulso e suporte mensal para sua equipe.",
-    highlights: ["Suporte avulso", "Instalação e atualização de sistemas", "Redes e Wi-Fi"],
-    main: { label: "Conhecer o suporte de TI", href: areas.support.href },
-    secondary: { label: "Comparar planos", href: `${areas.serviceDesk.href}#planos` },
-  },
-  {
-    icon: Cctv,
-    title: areas.security.name,
-    text: "Instale câmeras, interfones, alarmes e controle de acesso para seu imóvel.",
-    highlights: ["Câmeras de segurança (CFTV)", "Interfones e videoporteiros", "Alarmes e controle de acesso"],
-    main: { label: "Conhecer soluções de segurança", href: areas.security.href },
-  },
-];
+const benefitIcons = [MessagesSquare, BadgeCheck, Wrench];
 
 export default function Home() {
   return (
     <>
       <LegacyHashRedirect />
 
-      <section className="hero hero-home" id="inicio" data-enter="">
+      <section className="hero hero-home" id="sobre" data-enter="">
         <div className="hero-grid" aria-hidden="true" />
         <div className="wrap hero-layout">
           <div className="hero-copy">
+            <p className="hero-eyebrow">Presença digital · TI · Segurança</p>
             <h1>
-              Sua empresa funcionando. <em>Sem improviso.</em>
+              Tecnologia para pequenas empresas, <em>do site à operação do dia a dia.</em>
             </h1>
             <p className="hero-lead">
-              Criamos sites e campanhas para atrair clientes e cuidamos dos sistemas, computadores e redes que sua equipe usa todos os dias.
+              Criamos sites e gerenciamos anúncios para ajudar sua empresa a ser encontrada. Também cuidamos dos computadores, sistemas e
+              redes que sua equipe usa no dia a dia e instalamos soluções de segurança eletrônica.
             </p>
             <div className="hero-actions">
               <WhatsAppLink className="btn btn-primary" message={messages.general} service="geral" location="hero">
                 Falar com a AtuaTI <ArrowRight size={18} aria-hidden="true" />
               </WhatsAppLink>
               <a className="hero-link" href="#servicos">
-                Explorar serviços <ChevronRight size={17} aria-hidden="true" />
+                Conhecer as soluções <ChevronRight size={17} aria-hidden="true" />
               </a>
             </div>
             <p className="hero-notes">
@@ -85,35 +62,35 @@ export default function Home() {
             className="operations-card"
             data-hide-float=""
             role="img"
-            aria-label="Ilustração: a AtuaTI acompanha computadores, rede e Wi-Fi, sistemas, dados e acessos da sua empresa."
+            aria-label="Ilustração: a AtuaTI cuida de sites e marketing, suporte de TI e segurança eletrônica da sua empresa."
           >
             <div className="ops-top">
-              <span><i className="status-dot" /> Ambiente acompanhado</span>
+              <span><i className="status-dot" /> Sua empresa, de ponta a ponta</span>
               <span>AtuaTI</span>
             </div>
             <div className="ops-focus">
-              <div className="pulse-ring"><ShieldCheck size={32} /></div>
+              <div className="pulse-ring"><Layers size={30} /></div>
               <div>
-                <small>Objetivo principal</small>
-                <strong>Tecnologia em ordem</strong>
-                <p>Menos interrupções. Mais tempo para atender clientes.</p>
+                <small>Um só parceiro</small>
+                <strong>Presença digital, TI e segurança</strong>
+                <p>Do primeiro contato do cliente à rotina da equipe.</p>
               </div>
             </div>
             <div className="ops-list">
-              {opsRows.map(({ icon: Icon, label, status }) => (
+              {opsRows.map(({ icon: Icon, label, detail, status }) => (
                 <div key={label}>
                   <Icon size={19} />
-                  <span>{label}</span>
+                  <span>{label}<small>{detail}</small></span>
                   <b>{status}</b>
                 </div>
               ))}
             </div>
-            <div className="ops-footer">Suporte que atua antes do problema crescer.</div>
+            <div className="ops-footer">Um só contato para o site, a operação e o imóvel.</div>
           </div>
         </div>
       </section>
 
-      <section className="benefits-bar" aria-label="Diferenciais de atendimento">
+      <section className="benefits-bar" aria-label="Como atendemos">
         <ul className="wrap benefits-grid">
           {differentials.map((d, i) => {
             const Icon = benefitIcons[i];
@@ -127,60 +104,77 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="section" id="servicos" aria-labelledby="servicos-titulo">
+      <section className="section" id="por-que-a-atuati" aria-labelledby="porque-titulo">
         <div className="wrap">
-          <div className="section-head-row">
-            <SectionHead id="servicos-titulo" title="Nossos serviços" />
-            <Link className="text-link" href="/servicos">
-              <span>Ver todos os serviços</span> <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="service-cards">
-            {serviceCards.map(({ icon: Icon, title, text, highlights, main, secondary }) => (
-              <article key={title} className="service-card">
-                <span className="row-icon"><Icon size={22} aria-hidden="true" /></span>
-                <h3>{title}</h3>
-                <p className="service-card-text">{text}</p>
-                <ul className="service-card-list" aria-label={`Mais procurados em ${title}`}>
-                  {highlights.map((h) => (
-                    <li key={h}><Check size={16} aria-hidden="true" /> {h}</li>
-                  ))}
+          <SectionHead id="porque-titulo" title="Por que escolher a AtuaTI?" />
+          <div className="why-grid">
+            <article className="why-card">
+              <span className="row-icon"><ServerCog size={22} aria-hidden="true" /></span>
+              <h3>Experiência técnica aplicada ao seu negócio</h3>
+              <p>
+                A AtuaTI nasceu para levar a experiência de ambientes corporativos à rotina de pequenos negócios. À frente da empresa,
+                Guilherme de Oliveira Santos traz mais de seis anos de atuação em infraestrutura, cloud e operações de TI. Essa
+                experiência ajuda a planejar mudanças, testar as entregas e orientar quem vai usar a solução.
+              </p>
+              {founderCertifications.length > 0 && (
+                <ul className="tag-list" aria-label="Certificações do profissional">
+                  {founderCertifications.map((c) => <li key={c}>{c}</li>)}
                 </ul>
-                {title === areas.sites.name && featuredProject && (
-                  <a className="project-shot" href={featuredProject.url} target="_blank" rel="noopener noreferrer">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={featuredProject.image.src} alt={featuredProject.image.alt} width={featuredProject.image.width} height={featuredProject.image.height} loading="lazy" />
-                    <span>{featuredProject.name}: {featuredProject.relation}</span>
-                  </a>
-                )}
-                <div className="service-card-actions">
-                  <Link className="text-link" href={main.href}>
-                    <span>{main.label}</span> <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                  {secondary && (
-                    <Link className="text-link text-link-muted" href={secondary.href}>
-                      <span>{secondary.label}</span> <ArrowRight size={17} aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
+              )}
+            </article>
+            <article className="why-card">
+              <span className="row-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
+              <h3>Tecnologias escolhidas para cada projeto</h3>
+              <p>
+                Escolhemos as ferramentas de acordo com o que sua empresa precisa. Google e Meta ajudam na divulgação, AWS pode apoiar
+                projetos em nuvem e Intelbras pode compor soluções de segurança eletrônica. A AtuaTI orienta a escolha e explica o que
+                entra na proposta.
+              </p>
+              <ul className="tag-list" aria-label="Tecnologias e plataformas com que trabalhamos">
+                {technologies.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="section section-tint" id="como-atendemos" aria-labelledby="atendemos-titulo">
+      <section className="section section-tint" id="resultados" aria-labelledby="resultados-titulo">
         <div className="wrap">
-          <SectionHead id="atendemos-titulo" title="Como atendemos" />
-          <ol className="process-grid">
-            {processSteps.map((step, i) => (
-              <li key={step.title}>
-                <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHead id="resultados-titulo" title="Resultados reais para empresas reais" />
+          <article className="case-card" aria-labelledby="case-titulo">
+            <div className="case-logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={featuredCase.logo.src}
+                srcSet={featuredCase.logo.srcSet}
+                sizes="(max-width: 640px) 70vw, 320px"
+                alt={featuredCase.logo.alt}
+                width={featuredCase.logo.width}
+                height={featuredCase.logo.height}
+                loading="lazy"
+              />
+            </div>
+            <div className="case-body">
+              <h3 id="case-titulo">{featuredCase.title}</h3>
+              <p>{featuredCase.text}</p>
+              <a className="btn btn-secondary" href={featuredCase.url} target="_blank" rel="noopener noreferrer">
+                {featuredCase.cta} <ArrowUpRight size={18} aria-hidden="true" />
+                <span className="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="section" id="servicos" aria-labelledby="servicos-titulo">
+        <div className="wrap">
+          <div className="section-head-row">
+            <SectionHead id="servicos-titulo" title="Soluções personalizadas" />
+            <Link className="text-link" href="/servicos">
+              <span>Ver todos os serviços</span> <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <SolutionsCarousel categories={solutionCategories} />
         </div>
       </section>
 

@@ -70,21 +70,44 @@ export const areas = {
   security: { name: "Segurança eletrônica", href: securityHref },
 };
 
-export const servicesGroup: NavGroup = {
-  label: "Nossos serviços",
-  href: "/servicos",
-  overview: { label: "Ver todos os serviços", href: "/servicos" },
-  items: [areas.sites, areas.support, areas.serviceDesk],
+/** Submenus do cabeçalho: cada área abre a própria página; o submenu leva às seções. */
+export const sitesGroup: NavGroup = {
+  label: areas.sites.name,
+  href: areas.sites.href,
+  overview: { label: "Ver Sites e marketing", href: areas.sites.href },
+  items: [
+    { name: "Criação de sites", href: "/sites-e-marketing#site-institucional" },
+    { name: "Landing pages", href: "/sites-e-marketing#landing-page" },
+    { name: "Perfil da Empresa no Google", href: "/sites-e-marketing#perfil-no-google" },
+    { name: "Gestão de tráfego pago", href: "/sites-e-marketing/gestao-de-trafego-pago" },
+  ],
 };
 
-/** Menu compartilhado: Nossos serviços (com submenu) | Segurança eletrônica | Contato. */
+export const supportGroup: NavGroup = {
+  label: areas.support.name,
+  href: areas.support.href,
+  overview: { label: "Ver Suporte de TI", href: areas.support.href },
+  items: [
+    { name: "Suporte avulso", href: "/suporte-de-ti#suporte-avulso" },
+    { name: "Redes e Wi-Fi", href: "/suporte-de-ti#redes-e-wi-fi" },
+    { name: "Instalação e atualização de sistemas", href: "/suporte-de-ti#sistemas-empresariais" },
+    { name: "Service Desk e planos", href: "/suporte-de-ti/service-desk" },
+  ],
+};
+
+/** "Sobre" leva à primeira seção da home, que apresenta a empresa. */
+export const aboutHref = "/#sobre";
+
+/** Menu compartilhado: Sobre | Sites e marketing | Suporte de TI | Segurança eletrônica | Contato. */
 export const navItems: ({ kind: "link"; link: NavLink } | { kind: "group"; group: NavGroup })[] = [
-  { kind: "group", group: servicesGroup },
+  { kind: "link", link: { label: "Sobre", href: aboutHref } },
+  { kind: "group", group: sitesGroup },
+  { kind: "group", group: supportGroup },
   { kind: "link", link: { label: areas.security.name, href: areas.security.href } },
   { kind: "link", link: { label: "Contato", href: "/contato" } },
 ];
 
-export const navGroups: NavGroup[] = [servicesGroup];
+export const navGroups: NavGroup[] = [sitesGroup, supportGroup];
 
 /**
  * Como a AtuaTI atende: processo descrito no site original ("Como funciona"),
@@ -97,11 +120,11 @@ export const processSteps = [
   { title: "Atuação", text: "Combinamos o melhor momento e atendemos remotamente ou no local. Quando fizer sentido, seguimos acompanhando." },
 ];
 
-/** Diferenciais do site original. */
+/** Compromissos de atendimento (faixa da home e página Sobre). */
 export const differentials = [
-  { title: "Atendimento próximo", text: "Sem linguagem complicada" },
-  { title: "Solução prática", text: "Foco no que afeta a operação" },
-  { title: "Visão preventiva", text: "Organização além do chamado" },
+  { title: "Atendimento direto", text: "Conversamos com você sobre o que seu negócio precisa." },
+  { title: "Proposta clara", text: "Você sabe o que está incluso antes de aprovar." },
+  { title: "Orientação na entrega", text: "Explicamos como usar o que foi configurado ou instalado, conforme o serviço." },
 ];
 
 /** Soluções de segurança no escopo confirmado. Cada alarme pelo nome; cada uma com sua mensagem. */
@@ -266,23 +289,105 @@ export const plans: Plan[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Projeto em destaque                                                 */
+/* Por que escolher a AtuaTI                                          */
 /* ------------------------------------------------------------------ */
 
-export type FeaturedProject = {
+/**
+ * PENDENTE: preencher só depois de confirmar as credenciais
+ * (ex.: "AWS Solutions Architect – Associate", "Terraform Associate", "LFCS").
+ * Lista vazia = nada é exibido.
+ */
+export const founderCertifications: string[] = [];
+
+/**
+ * Tecnologias e plataformas com que a AtuaTI trabalha. Não indicam parceria oficial:
+ * se houver comprovação de programa de parceria, use a identificação exata do programa.
+ */
+export const technologies = ["Google", "Meta", "AWS", "Intelbras"];
+
+/* ------------------------------------------------------------------ */
+/* Case real                                                           */
+/* ------------------------------------------------------------------ */
+
+export type CaseStudy = {
   name: string;
-  relation: string;
+  title: string;
+  text: string;
   url: string;
-  image: { src: string; alt: string; width: number; height: number };
-  delivered: string[];
+  cta: string;
+  logo: { src: string; srcSet: string; alt: string; width: number; height: number };
 };
 
 /**
- * PENDENTE: DiMudança (negócio da família). Não há captura, link nem descrição
- * do que foi implementado no repositório. A seção da home só aparece quando este
- * objeto for preenchido com material real e autorizado. Não publique métricas ou
- * depoimentos sem dados confirmados.
+ * DiMudança: material fornecido pela AtuaTI (logo e texto).
+ * PENDENTE: métricas. Só publicar números (ex.: crescimento de clientes) com a contagem
+ * de clientes que contrataram nos dois períodos comparados.
  */
-export const featuredProject: FeaturedProject | null = null;
+export const featuredCase: CaseStudy = {
+  name: "DiMudança",
+  title: "DiMudança | Da divulgação na rua aos pedidos de orçamento online",
+  text:
+    "Antes, a DiMudança dependia principalmente de panfletos e indicações pagas para conseguir novos clientes. Com o site, o Perfil da Empresa no Google e as páginas nas redes sociais, ficou mais fácil encontrar a empresa, conhecer os serviços e pedir orçamento pelo WhatsApp. Os canais digitais passaram a trazer clientes e reduziram a dependência da divulgação tradicional.",
+  url: "https://dimudanca.com.br/",
+  cta: "Visitar o site da DiMudança",
+  logo: {
+    src: "/images/dimudanca-logo-320.webp",
+    srcSet: "/images/dimudanca-logo-320.webp 320w, /images/dimudanca-logo-640.webp 640w",
+    alt: "DiMudança Carretos & Mudanças",
+    width: 320,
+    height: 79,
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Soluções personalizadas (carrossel da home)                         */
+/* ------------------------------------------------------------------ */
+
+export type SolutionCategory = {
+  id: string;
+  name: string;
+  href: string;
+  items: { name: string; text: string; href: string }[];
+};
+
+export const solutionCategories: SolutionCategory[] = [
+  {
+    id: "sites",
+    name: areas.sites.name,
+    href: areas.sites.href,
+    items: [
+      { name: "Site institucional", text: "Apresenta seus serviços e recebe contatos pelo WhatsApp.", href: "/sites-e-marketing#site-institucional" },
+      { name: "Landing page", text: "Uma página focada numa campanha ou oferta.", href: "/sites-e-marketing#landing-page" },
+      { name: "Perfil da Empresa no Google", text: "Sua empresa na busca e no Maps, com as informações certas.", href: "/sites-e-marketing#perfil-no-google" },
+      { name: "Google Ads", text: "Anúncios para quem já está procurando o seu serviço.", href: "/sites-e-marketing/gestao-de-trafego-pago#google-ads" },
+      { name: "Meta Ads", text: "Divulgação no Instagram e no Facebook para o público certo.", href: "/sites-e-marketing/gestao-de-trafego-pago#meta-ads" },
+      { name: "Redes sociais comerciais", text: "Instagram e Facebook com dados de contato e descrição corretos.", href: "/sites-e-marketing#redes-sociais" },
+    ],
+  },
+  {
+    id: "suporte",
+    name: areas.support.name,
+    href: areas.support.href,
+    items: [
+      { name: "Atendimento avulso", text: "Para resolver uma falha ou uma instalação específica.", href: "/suporte-de-ti#suporte-avulso" },
+      { name: "Instalação e atualização de sistemas", text: "Instalação, atualização e contato com o fornecedor.", href: "/suporte-de-ti#sistemas-empresariais" },
+      { name: "Wi-Fi e redes", text: "Internet caindo ou lenta: encontramos a causa e corrigimos.", href: "/suporte-de-ti#redes-e-wi-fi" },
+      { name: "Service Desk", text: "Planos mensais de suporte para a sua equipe.", href: "/suporte-de-ti/service-desk#planos" },
+    ],
+  },
+  {
+    id: "seguranca",
+    name: areas.security.name,
+    href: areas.security.href,
+    items: [
+      { name: "Câmeras e CFTV", text: "Imagens ao vivo e gravadas, também pelo celular.", href: "/seguranca-eletronica#cameras" },
+      { name: "Interfones e videoporteiros", text: "Atenda o portão ou a recepção com áudio e imagem.", href: "/seguranca-eletronica#interfones" },
+      { name: "Controle de acesso", text: "Portas liberadas por cartão, senha ou biometria.", href: "/seguranca-eletronica#controle-de-acesso" },
+      { name: "Alarme de intrusão", text: "Aviso quando alguém entra fora do horário.", href: "/seguranca-eletronica#alarme-de-intrusao" },
+      /* PENDENTE: confirmar o escopo de alarme de incêndio. */
+      { name: "Alarme de incêndio", text: "Detectores e sirenes para alertar as pessoas.", href: "/seguranca-eletronica#alarme-de-incendio" },
+    ],
+  },
+];
 
 export { messages };

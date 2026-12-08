@@ -55,7 +55,7 @@ export default function TrafegoPagoPage() {
         <div className="wrap">
           <SectionHead id="exemplos-titulo" kicker="Exemplos" title="Onde cada tipo de anúncio faz sentido" />
           <div className="offer-grid offer-grid-2">
-            <article className="offer-card">
+            <article className="offer-card" id="google-ads">
               <span className="offer-icon"><Search size={24} aria-hidden="true" /></span>
               <h3>Google Ads: empresa de serviços</h3>
               <p>
@@ -63,7 +63,7 @@ export default function TrafegoPagoPage() {
                 necessidade e chama no WhatsApp.
               </p>
             </article>
-            <article className="offer-card">
+            <article className="offer-card" id="meta-ads">
               <span className="offer-icon"><Store size={24} aria-hidden="true" /></span>
               <h3>Meta Ads: comércio no Instagram e no Facebook</h3>
               <p>

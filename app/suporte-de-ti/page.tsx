@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cable, Check, Laptop, Monitor, PackageCheck, Printer, Wifi, Wrench } from "lucide-react";
+import { Cable, Check, Laptop, Monitor, PackageCheck, Printer, Wifi, Wrench, type LucideIcon } from "lucide-react";
 import { ChoiceCards, ContactBand, PageHero, SectionHead, TextLink, photos } from "@/components/site/blocks";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/site/whatsapp-link";
 import { processSteps, services } from "@/lib/catalog";
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/suporte-de-ti" },
 };
 
-const avulso = [
+const avulso: { id?: string; icon: LucideIcon; title: string; text: string }[] = [
   { icon: Monitor, title: "Suporte remoto ou presencial", text: "Resolvemos o problema por acesso remoto ou indo até a empresa." },
   { icon: Laptop, title: "Preparação de computadores", text: "Computador novo ou formatado pronto para uso, com programas e contas configurados." },
   { icon: Wrench, title: "Instalação de softwares", text: "Instalação e configuração dos programas que a equipe usa no dia a dia." },
-  { icon: Wifi, title: "Diagnóstico de rede e Wi-Fi", text: "Internet caindo, sinal fraco ou lento: encontramos a causa e corrigimos." },
+  { id: "redes-e-wi-fi", icon: Wifi, title: "Diagnóstico de rede e Wi-Fi", text: "Internet caindo, sinal fraco ou lento: encontramos a causa e corrigimos." },
   { icon: Cable, title: "Roteadores e cabeamento", text: "Configuração de roteadores e organização ou instalação de cabos de rede." },
   { icon: Printer, title: "Impressoras e contas de usuários", text: "Impressoras na rede, e-mails e acessos de quem entra ou sai da equipe." },
 ];
@@ -55,8 +55,8 @@ export default function SuporteTiPage() {
             lead={`Para resolver uma falha, uma instalação ou um projeto específico. ${siteConfig.coverage.summary}`}
           />
           <div className="offer-grid offer-grid-3">
-            {avulso.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="offer-card">
+            {avulso.map(({ id, icon: Icon, title, text }) => (
+              <article key={title} id={id} className="offer-card">
                 <span className="offer-icon"><Icon size={24} aria-hidden="true" /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>

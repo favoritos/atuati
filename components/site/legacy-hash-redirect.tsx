@@ -3,15 +3,15 @@
 import { useEffect } from "react";
 
 /**
- * O site anterior era uma página única com âncoras. #inicio, #servicos e #contato
- * continuam existindo na home; #sobre e #seguranca-eletronica levam às páginas próprias. "Como atendemos" (#planos) e "Processo"
- * (#processo) foram reunidos na seção #como-atendemos; estas âncoras são trocadas
- * aqui porque o redirecionamento do servidor não enxerga o trecho após "#".
+ * O site anterior era uma página única com âncoras. Na home atual, #sobre é a abertura,
+ * #servicos são as soluções e #contato é o bloco final. As âncoras que saíram da home
+ * são trocadas aqui, porque o redirecionamento do servidor não enxerga o trecho após "#".
  */
 const legacy: Record<string, string> = {
-  "#planos": "#como-atendemos",
-  "#processo": "#como-atendemos",
-  "#sobre": "/sobre",
+  "#inicio": "#sobre",
+  "#planos": "/suporte-de-ti/service-desk#planos",
+  "#processo": "/suporte-de-ti#como-funciona",
+  "#como-atendemos": "/suporte-de-ti#como-funciona",
   "#seguranca-eletronica": "/seguranca-eletronica",
 };
 

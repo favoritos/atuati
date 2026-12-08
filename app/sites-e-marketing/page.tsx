@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 };
 
 const siteOffers = [
-  { icon: Globe, title: "Site institucional", text: "Explica seus serviços, mostra onde você atende e recebe contatos pelo WhatsApp." },
-  { icon: LayoutTemplate, title: "Landing page", text: "Uma página focada numa campanha ou oferta, com um único pedido de contato." },
+  { id: "site-institucional", icon: Globe, title: "Site institucional", text: "Explica seus serviços, mostra onde você atende e recebe contatos pelo WhatsApp." },
+  { id: "landing-page", icon: LayoutTemplate, title: "Landing page", text: "Uma página focada numa campanha ou oferta, com um único pedido de contato." },
 ];
 
 const presenceOffers = [
-  { icon: MapPin, title: "Perfil da Empresa no Google", text: "Criação ou organização do perfil que aparece na busca e no Maps: horário, endereço, fotos e serviços." },
-  { icon: Users, title: "Instagram e Facebook comerciais", text: "Configuração dos perfis comerciais com dados de contato, descrição e categorias corretas." },
-  { icon: MessageCircle, title: "Canais ligados ao WhatsApp", text: "Botões do site, do perfil no Google e das redes levando para a mesma conversa." },
+  { id: "perfil-no-google", icon: MapPin, title: "Perfil da Empresa no Google", text: "Criação ou organização do perfil que aparece na busca e no Maps: horário, endereço, fotos e serviços." },
+  { id: "redes-sociais", icon: Users, title: "Instagram e Facebook comerciais", text: "Configuração dos perfis comerciais com dados de contato, descrição e categorias corretas." },
+  { id: "canais-whatsapp", icon: MessageCircle, title: "Canais ligados ao WhatsApp", text: "Botões do site, do perfil no Google e das redes levando para a mesma conversa." },
 ];
 
 export default function SitesMarketingPage() {
@@ -49,8 +49,8 @@ export default function SitesMarketingPage() {
             lead="Páginas rápidas, fáceis de ler no celular e com o caminho do orçamento sempre à vista."
           />
           <div className="offer-grid offer-grid-2">
-            {siteOffers.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="offer-card">
+            {siteOffers.map(({ id, icon: Icon, title, text }) => (
+              <article key={title} id={id} className="offer-card">
                 <span className="offer-icon"><Icon size={24} aria-hidden="true" /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -77,8 +77,8 @@ export default function SitesMarketingPage() {
             lead="Quem procura sua empresa encontra as mesmas informações no Google, no Instagram, no Facebook e no site."
           />
           <div className="offer-grid offer-grid-3">
-            {presenceOffers.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="offer-card">
+            {presenceOffers.map(({ id, icon: Icon, title, text }) => (
+              <article key={title} id={id} className="offer-card">
                 <span className="offer-icon"><Icon size={24} aria-hidden="true" /></span>
                 <h3>{title}</h3>
                 <p>{text}</p>
