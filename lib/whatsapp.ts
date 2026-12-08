@@ -1,0 +1,26 @@
+import { siteConfig } from "./site-config";
+
+export function whatsappUrl(message?: string) {
+  const base = `https://wa.me/${siteConfig.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/**
+ * Mensagens por intenção. Cada botão específico usa a sua, para que o assunto
+ * já chegue preenchido e a pessoa inicie a conversa com um toque.
+ */
+export const messages = {
+  general: "Olá! Vim pelo site da AtuaTI e gostaria de conversar sobre um orçamento.",
+  sites: "Olá! Quero criar ou melhorar o site da minha empresa. Podem me ajudar?",
+  landing: "Olá! Preciso de uma landing page para uma campanha. Podem me ajudar?",
+  presence: "Olá! Quero organizar o Perfil da Empresa no Google e as redes sociais da minha empresa.",
+  bundle: "Olá! Tenho interesse no pacote Site + Perfil da Empresa no Google + WhatsApp.",
+  ads: "Olá! Quero anunciar minha empresa. Podem fazer um orçamento para meus anúncios?",
+  support: "Olá! Preciso resolver um problema de TI na minha empresa. Podem me ajudar?",
+  network: "Olá! Preciso de ajuda com a rede, o Wi-Fi ou o cabeamento da minha empresa.",
+  systems: "Olá! Preciso instalar ou atualizar um sistema na minha empresa. Podem me ajudar?",
+  serviceDesk: "Olá! Quero suporte mensal de TI para a minha equipe. Podem me explicar os planos?",
+  security: "Olá! Quero um orçamento de segurança eletrônica (câmeras, interfone, alarme ou controle de acesso).",
+} as const;
+
+export type MessageKey = keyof typeof messages;
