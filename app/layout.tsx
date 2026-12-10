@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   },
   description:
     "Criamos sites e campanhas para atrair clientes e cuidamos dos sistemas, computadores e redes de pequenas empresas. Atendimento presencial em São Paulo e região, e remoto.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  // "?v=2" força os navegadores a buscar o ícone novo (eles guardam favicons em cache por muito tempo).
+  icons: { icon: "/favicon.svg?v=2", shortcut: "/favicon.svg?v=2" },
   openGraph: { type: "website", locale: "pt_BR", siteName: "AtuaTI" },
 };
 
