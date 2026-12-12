@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const siteOffers = [
-  { id: "site-institucional", icon: Globe, title: "Site institucional", text: "Explica seus serviços, mostra onde você atende e recebe contatos pelo WhatsApp." },
+  { id: "site-institucional", icon: Globe, title: "Site profissional", text: "Explica seus serviços, mostra onde você atende e recebe contatos pelo WhatsApp. Inclui o Perfil da Empresa no Google." },
   { id: "landing-page", icon: LayoutTemplate, title: "Landing page", text: "Uma página focada numa campanha ou oferta, com um único pedido de contato." },
 ];
 
@@ -34,7 +34,7 @@ export default function SitesMarketingPage() {
       >
         <ChoiceCards
           choices={[
-            { label: "Quero criar ou melhorar meu site", text: `Landing page a partir de ${sitePrices.landing}, site a partir de ${sitePrices.institutional}`, href: services.sites.href },
+            { label: "Quero criar ou melhorar meu site", text: `Site + Perfil da Empresa no Google a partir de ${sitePrices.professional}, landing page a partir de ${sitePrices.landing}`, href: services.sites.href },
             { label: "Quero anunciar minha empresa", text: "Gestão de tráfego pago no Google, Instagram e Facebook", href: services.ads.href },
           ]}
         />
@@ -67,8 +67,8 @@ export default function SitesMarketingPage() {
           </div>
           <div className="note note-link">
             <p>
-              <strong>Landing page a partir de {sitePrices.landing} e site institucional a partir de {sitePrices.institutional}.</strong> Veja o que cada formato
-              inclui, como a equipe trabalha e um site que criamos.
+              <strong>Site profissional + Perfil da Empresa no Google a partir de {sitePrices.professional} e landing page a partir de {sitePrices.landing}.</strong>{" "}
+              Veja o que cada formato inclui, os custos de domínio e hospedagem e um projeto que criamos.
             </p>
             <TextLink href={services.sites.href}>Ver preços e detalhes da criação de sites</TextLink>
           </div>

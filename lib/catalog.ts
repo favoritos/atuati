@@ -53,8 +53,20 @@ export const services = {
   },
 } satisfies Record<string, Service>;
 
-/** Preços de entrada da criação de sites (página de campanha e Sites e marketing). */
-export const sitePrices = { landing: "R$ 1.200", institutional: "R$ 1.800" };
+const brl = (n: number) => `R$ ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+const siteValues = { professional: 1590, landing: 990, domainYear: 40, hosting: 450 };
+
+/**
+ * Valores de entrada da criação de sites (página de campanha, home e Sites e marketing).
+ * professional: site profissional + Perfil da Empresa no Google. startTotal: criação + domínio + hospedagem.
+ */
+export const sitePrices = {
+  professional: brl(siteValues.professional),
+  landing: brl(siteValues.landing),
+  domainYear: brl(siteValues.domainYear),
+  hosting: brl(siteValues.hosting),
+  startTotal: brl(siteValues.professional + siteValues.domainYear + siteValues.hosting),
+};
 
 export type NavGroup = {
   label: string;
@@ -359,7 +371,7 @@ export const solutionCategories: SolutionCategory[] = [
     name: areas.sites.name,
     href: areas.sites.href,
     items: [
-      { name: "Site institucional", text: "Apresenta seus serviços e recebe contatos pelo WhatsApp.", href: "/sites-e-marketing/criacao-de-sites" },
+      { name: "Site profissional", text: "Site com Perfil da Empresa no Google e pedidos de orçamento pelo WhatsApp.", href: "/sites-e-marketing/criacao-de-sites" },
       { name: "Landing page", text: "Uma página focada numa campanha ou oferta.", href: "/sites-e-marketing/criacao-de-sites#landing-page" },
       { name: "Perfil da Empresa no Google", text: "Sua empresa na busca e no Maps, com as informações certas.", href: "/sites-e-marketing#perfil-no-google" },
       { name: "Google Ads", text: "Anúncios para quem já está procurando o seu serviço.", href: "/sites-e-marketing/gestao-de-trafego-pago#google-ads" },
