@@ -656,41 +656,51 @@ main:focus { outline: none; }
 .team-steps p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
 .team-steps .step-get { margin-top: auto; padding-top: 16px; color: var(--ink); }
 
-.project-card { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: 48px; padding: 40px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
-.project-card + .project-card { margin-top: 24px; }
-.project-media { display: flex; justify-content: center; padding: 28px; border-radius: var(--r); background: #f2f5f8; }
-.project-demo .project-media { background: #eef3f6; }
-.phone-frame { width: min(300px, 100%); padding: 10px; border-radius: 34px; background: var(--navy-900); box-shadow: 0 20px 40px rgba(7, 26, 45, 0.18); }
-.phone-frame img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; object-position: top; border-radius: 26px; }
 .project-label { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.project-label-demo { background: #fff4e0; color: #8a5300; }
-.project-body h3 { margin-top: 14px; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); line-height: 1.25; }
-.project-body > p { margin-top: 12px; color: var(--muted); line-height: 1.7; }
-.decision-list { display: grid; gap: 12px; margin: 20px 0 26px; }
-.decision-list li { display: flex; gap: 12px; line-height: 1.6; color: var(--muted); }
-.decision-list strong { color: var(--ink); }
-.decision-list svg { flex: none; margin-top: 3px; color: var(--blue); }
-.demo-frame { width: 100%; border-color: var(--line); box-shadow: 0 20px 40px rgba(7, 26, 45, 0.12); }
-.demo-page { padding: 16px; background: #fff; color: var(--ink); font-size: 0.72rem; }
-.demo-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.demo-top span, .demo-btn { padding: 6px 12px; border-radius: 8px; background: #157a41; color: #fff; font-weight: 700; }
-.demo-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: center; padding: 16px 0; }
-.demo-hero strong { display: block; font-size: 1.05rem; line-height: 1.2; }
-.demo-hero p { margin: 6px 0 10px; color: var(--muted); }
-.demo-hero ul { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.demo-hero li { padding: 3px 8px; border-radius: 999px; background: #eef3f6; }
-.demo-btn { display: inline-block; }
-.demo-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
-.demo-steps { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* Hero da campanha: texto de apoio */
+.campaign-lead { margin-bottom: 26px; }
+.campaign-lead .hero-lead + .hero-lead { margin-top: 12px; }
+
+/* Projeto real: introdução e três decisões com capturas */
+.case-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 24px 64px; margin-bottom: 44px; }
+.case-intro h2 { margin-top: 14px; font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.case-intro p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+.case-intro .btn { margin-top: 20px; }
+.case-decisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.case-decisions li { display: flex; flex-direction: column; }
+.case-shot { display: flex; justify-content: center; margin-bottom: 22px; padding: 28px 28px 0; border-radius: var(--r-lg); background: #eef3f7; overflow: hidden; }
+.case-shot img { display: block; width: min(280px, 100%); height: auto; border: 8px solid var(--navy-900); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 18px 36px rgba(7, 26, 45, 0.16); transition: transform 0.3s; }
+.case-decisions li:hover .case-shot img { transform: translateY(-4px); }
+.case-decisions h3 { margin-top: 8px; font-size: 1.12rem; line-height: 1.35; }
+.case-decisions p { margin-top: 8px; color: var(--muted); line-height: 1.65; }
+
+/* Processo em três etapas e chamada da pessoa de contato */
+.team-steps-3 { grid-template-columns: repeat(3, 1fr); }
+.team-callout { display: flex; align-items: flex-start; gap: 18px; margin-top: 24px; padding: 26px 28px; border-radius: var(--r-lg); background: var(--navy-900); color: #c5d3df; }
+.team-callout .offer-icon { flex: none; background: rgba(49, 214, 196, 0.14); color: var(--cyan); }
+.team-callout-title { color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.team-callout p + p { margin-top: 6px; line-height: 1.6; }
+
+.complement { margin-top: 40px; }
+.complement p { margin: 0; }
+.complement-links { display: flex; flex: none; flex-wrap: wrap; gap: 8px 28px; }
 .note-link { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .note-link p { margin: 0; color: var(--ink); }
 
 @media (max-width: 1100px) {
   .team-steps { grid-template-columns: repeat(2, 1fr); }
+  .team-steps-3 { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
-  .price-grid, .project-card { grid-template-columns: 1fr; }
-  .project-card { gap: 28px; padding: 24px; }
+  .price-grid, .case-intro { grid-template-columns: 1fr; }
+  .team-steps-3 { grid-template-columns: 1fr; }
+  .case-decisions { grid-template-columns: 1fr; gap: 40px; max-width: 520px; }
+  /* Celular: título, preço e botão primeiro; a prévia logo depois; o texto de apoio em seguida */
+  .campaign-hero .hero-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .campaign-hero .hero-copy { display: contents; }
+  .campaign-hero .hero-preview { order: 1; margin-top: 32px; }
+  .campaign-hero .campaign-lead { order: 2; margin: 28px 0 0; }
   .note-link { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 640px) {
@@ -699,9 +709,11 @@ main:focus { outline: none; }
   .hero-prices a { padding: 12px 14px; }
   .hero-prices strong { font-size: 1.25rem; }
   .price-card { padding: 24px; }
-  .project-media { padding: 16px; }
-  .demo-hero { grid-template-columns: 1fr; }
-  .demo-hero img { display: none; }
+  .case-shot { padding: 20px 20px 0; }
+  .case-shot img { max-height: 400px; object-fit: cover; object-position: top; }
+  .campaign-hero .hero-prices { margin-bottom: 0; }
+  .campaign-hero .hero-actions { margin-top: 20px; }
+  .team-callout { flex-direction: column; padding: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
