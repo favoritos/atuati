@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { securityHref, siteConfig } from "@/lib/site-config";
-import { messages } from "@/lib/whatsapp";
 import { Logo } from "./logo";
-import { PhoneLink, WhatsAppLink } from "./whatsapp-link";
+import { PageWhatsAppLink } from "./page-whatsapp-link";
+import { PhoneLink } from "./whatsapp-link";
 
 export function Footer() {
   return (
@@ -36,9 +36,9 @@ export function Footer() {
           <h2 className="footer-title">Contato</h2>
           <ul>
             <li>
-              <WhatsAppLink message={messages.general} service="geral" location="rodape">
+              <PageWhatsAppLink location="rodape">
                 WhatsApp {siteConfig.phone.display}
-              </WhatsAppLink>
+              </PageWhatsAppLink>
             </li>
             <li>
               <PhoneLink service="geral" location="rodape">Ligar {siteConfig.phone.display}</PhoneLink>

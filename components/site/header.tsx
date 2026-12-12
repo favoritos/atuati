@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { navGroups, navItems } from "@/lib/catalog";
 import { siteConfig } from "@/lib/site-config";
-import { messages, whatsappUrl } from "@/lib/whatsapp";
+import { pageContact, whatsappUrl } from "@/lib/whatsapp";
 import { Logo } from "./logo";
 import { PhoneLink } from "./whatsapp-link";
 
@@ -14,6 +14,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export function Header() {
   const pathname = usePathname();
+  const contact = pageContact(pathname);
   const [openGroup, setOpenGroup] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<number | null>(null);
@@ -162,11 +163,11 @@ export function Header() {
 
         <a
           className="btn btn-primary btn-small header-cta"
-          href={whatsappUrl(messages.general)}
+          href={whatsappUrl(contact.message)}
           target="_blank"
           rel="noopener noreferrer"
           data-wa=""
-          data-wa-service="geral"
+          data-wa-service={contact.service}
           data-wa-location="cabecalho"
         >
           Pedir orçamento
@@ -230,11 +231,11 @@ export function Header() {
           <li className="m-cta">
             <a
               className="btn btn-primary btn-block"
-              href={whatsappUrl(messages.general)}
+              href={whatsappUrl(contact.message)}
               target="_blank"
               rel="noopener noreferrer"
               data-wa=""
-              data-wa-service="geral"
+              data-wa-service={contact.service}
               data-wa-location="menu-movel"
             >
               Pedir orçamento pelo WhatsApp

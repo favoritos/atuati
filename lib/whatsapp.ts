@@ -26,3 +26,16 @@ export const messages = {
 } as const;
 
 export type MessageKey = keyof typeof messages;
+
+/** Rota da página de campanha de criação de sites. */
+export const siteCampaignPath = "/sites-e-marketing/criacao-de-sites";
+
+/**
+ * Mensagem e serviço dos contatos globais (cabeçalho, rodapé e botão flutuante).
+ * Na página de campanha, eles mantêm a mensagem específica de criação de sites.
+ */
+export function pageContact(pathname: string | null) {
+  return pathname === siteCampaignPath
+    ? { message: messages.siteCampaign, service: "criacao-de-sites" }
+    : { message: messages.general, service: "geral" };
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { messages, whatsappUrl } from "@/lib/whatsapp";
+import { pageContact, whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-link";
 
 /**
@@ -44,7 +44,7 @@ export function FloatingWhatsApp() {
     };
   }, [pathname]);
 
-  const campaign = pathname === "/sites-e-marketing/criacao-de-sites";
+  const contact = pageContact(pathname);
 
   return (
     <a
@@ -52,12 +52,12 @@ export function FloatingWhatsApp() {
       data-hidden={hidden ? "" : undefined}
       aria-hidden={hidden ? true : undefined}
       tabIndex={hidden ? -1 : undefined}
-      href={whatsappUrl(campaign ? messages.siteCampaign : messages.general)}
+      href={whatsappUrl(contact.message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar com a AtuaTI pelo WhatsApp"
       data-wa=""
-      data-wa-service={campaign ? "criacao-de-sites" : "geral"}
+      data-wa-service={contact.service}
       data-wa-location="flutuante"
     >
       <WhatsAppIcon size={28} />
