@@ -633,6 +633,8 @@ main:focus { outline: none; }
 .hero-offer:hover { border-color: var(--cyan); background: rgba(49, 214, 196, 0.14); }
 .hero-offer strong { color: #fff; font-size: 1.9rem; letter-spacing: -0.01em; }
 .hero-offer small { color: var(--cyan); font-size: 0.8rem; font-weight: 700; letter-spacing: 0; }
+.offer-deadline { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(49, 214, 196, 0.16); color: #fff; font-size: 0.95rem; font-style: normal; font-weight: 700; }
+.offer-deadline svg { flex: none; color: var(--cyan); }
 .offer-benefits { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(49, 214, 196, 0.25); color: #dbe6ef; font-size: 0.86rem; font-weight: 400; }
 .offer-benefits li { display: inline-flex; align-items: center; gap: 6px; }
 .offer-benefits svg { color: var(--cyan); }
@@ -724,6 +726,7 @@ main:focus { outline: none; }
   .case-shot img { max-height: 400px; object-fit: cover; object-position: top; }
   .campaign-hero .hero-actions { margin-top: 20px; }
   .hero-offer strong { font-size: 1.6rem; }
+  .offer-deadline { border-radius: var(--r); }
   .receive-card { padding: 22px; }
   .team-callout { flex-direction: column; padding: 22px; }
 }

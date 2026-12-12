@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Check, ChevronRight, MapPin, MessagesSquare, Phone } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Check, ChevronRight, MapPin, MessagesSquare, Phone } from "lucide-react";
 import { Breadcrumb, ContactBand, Photo, SectionHead } from "@/components/site/blocks";
 import { PhoneLink, WhatsAppIcon, WhatsAppLink } from "@/components/site/whatsapp-link";
 import { sitePrices } from "@/lib/catalog";
@@ -84,25 +84,28 @@ const landing = {
   ],
 };
 
+/** Previsão de publicação do site institucional (site profissional + Perfil da Empresa no Google). */
+const siteDeadline = "2 a 4 semanas";
+
 const steps = [
   {
     title: "Entendemos seu negócio",
-    text: "Conversamos sobre o que você quer divulgar e analisamos referências do segmento. A partir disso, recomendamos o que destacar na página e como organizar o pedido de orçamento.",
+    text: "Conversamos sobre os serviços que você quer divulgar, analisamos referências do seu segmento e definimos a estrutura do site: o que apresentar primeiro e como o visitante pode pedir um orçamento.",
   },
   {
-    title: "Você revisa a primeira versão",
-    text: "Apresentamos o layout para você conferir se representa bem a empresa, reunir seus ajustes e aprovar a proposta.",
+    title: "Você vê e aprova o layout",
+    text: "Apresentamos a primeira versão para você conferir como a empresa será apresentada. Sua pessoa de contato na AtuaTI reúne o feedback e acompanha os ajustes previstos na proposta.",
   },
   {
-    title: "Colocamos no ar",
-    text: "Publicamos a versão aprovada, testamos o acesso pelo celular e configuramos o Perfil da Empresa no Google quando contratado.",
+    title: "Testamos e colocamos o site no ar",
+    text: "Depois da aprovação, desenvolvemos a versão final, testamos no celular e conferimos o caminho até o WhatsApp. Você dá o aval final e a equipe publica o site.",
   },
 ];
 
 const faq = [
   {
-    q: "Qual é o prazo?",
-    a: "A previsão de entrega vem na proposta, de acordo com o formato e o escopo. Antes da publicação, você vê o layout e aprova a versão final.",
+    q: "Em quanto tempo meu site fica pronto?",
+    a: `A previsão para colocar seu site no ar é de ${siteDeadline}. O prazo começa quando você aprova a proposta e nos envia as informações combinadas sobre a empresa, como o logo, as fotos e os serviços que quer divulgar. Durante o projeto, você vê o layout e pode pedir ajustes antes da publicação.`,
   },
   {
     q: "Já tenho um domínio. Posso usar?",
@@ -155,6 +158,7 @@ export default function CriacaoDeSitesPage() {
             <a className="hero-offer" href="#site-profissional">
               <span>Site profissional + Perfil da Empresa no Google</span>
               <strong><small>a partir de</small> {sitePrices.professional} <small>pelo projeto</small></strong>
+              <em className="offer-deadline"><CalendarClock size={18} aria-hidden="true" /> Seu site no ar em {siteDeadline}, conforme o projeto.</em>
               <ul className="offer-benefits">
                 {benefits.map((t) => (
                   <li key={t}><Check size={15} aria-hidden="true" />{t}</li>
@@ -280,7 +284,11 @@ export default function CriacaoDeSitesPage() {
 
       <section className="section" id="como-trabalhamos" aria-labelledby="processo-titulo">
         <div className="wrap">
-          <SectionHead id="processo-titulo" title="Você vê como o site vai ficar antes de ele ir ao ar." />
+          <SectionHead
+            id="processo-titulo"
+            title="Você vê como o site vai ficar antes de ele ir ao ar."
+            lead={`No site institucional, todo o processo leva de ${siteDeadline} até a publicação, conforme o projeto. A verificação do Perfil da Empresa no Google segue o processo do próprio Google.`}
+          />
           <ol className="team-steps team-steps-3">
             {steps.map((s, i) => (
               <li key={s.title}>
