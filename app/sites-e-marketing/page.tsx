@@ -68,7 +68,7 @@ export default function SitesMarketingPage() {
           <div className="note note-link">
             <p>
               <strong>Site profissional + Perfil da Empresa no Google a partir de {sitePrices.professional} e landing page a partir de {sitePrices.landing}.</strong>{" "}
-              Veja o que cada formato inclui, os custos de domínio e hospedagem e um projeto que criamos.
+              Veja o que cada formato inclui e um projeto que criamos.
             </p>
             <TextLink href={services.sites.href}>Ver preços e detalhes da criação de sites</TextLink>
           </div>

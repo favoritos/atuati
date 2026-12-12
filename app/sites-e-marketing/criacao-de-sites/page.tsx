@@ -110,7 +110,7 @@ const faq = [
   },
   {
     q: "Como funciona a hospedagem?",
-    a: `A hospedagem custa ${sitePrices.hosting} e é cobrada à parte da criação do site. As condições de cobertura e renovação constam na proposta.`,
+    a: "Domínio e hospedagem são orçados à parte, conforme o que sua empresa já tem. As condições aparecem na proposta.",
   },
   {
     q: "Quantos ajustes posso pedir?",
@@ -250,25 +250,7 @@ export default function CriacaoDeSitesPage() {
             ))}
           </div>
 
-          <aside className="addendum" id="custos" aria-labelledby="custos-titulo">
-            <div>
-              <h3 id="custos-titulo" className="addendum-title">Adendo: domínio e hospedagem</h3>
-              <p>
-                Domínio e hospedagem são pagos à parte. Domínio .com.br: {sitePrices.domainYear} por ano. Hospedagem:{" "}
-                {sitePrices.hosting}, com período de cobertura e condições de renovação informados na proposta. Se você já tem domínio,
-                podemos aproveitar o endereço atual.
-              </p>
-            </div>
-            <div className="addendum-total">
-              <p className="cost-total-label">Custo inicial para começar do zero</p>
-              <p className="cost-total-value"><small>a partir de</small> {sitePrices.startTotal}</p>
-              <ul>
-                <li><span>Site profissional + Perfil no Google</span><strong>{sitePrices.professional}</strong></li>
-                <li><span>Domínio .com.br (primeiro ano)</span><strong>{sitePrices.domainYear}</strong></li>
-                <li><span>Hospedagem</span><strong>{sitePrices.hosting}</strong></li>
-              </ul>
-            </div>
-          </aside>
+          <p className="addendum">Domínio e hospedagem são orçados à parte, conforme o que sua empresa já tem.</p>
 
           <div className="actions">
             <WhatsAppLink className="btn btn-whatsapp" {...wa} location="precos">

@@ -54,18 +54,15 @@ export const services = {
 } satisfies Record<string, Service>;
 
 const brl = (n: number) => `R$ ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
-const siteValues = { professional: 1590, landing: 990, domainYear: 40, hosting: 450 };
+const siteValues = { professional: 1590, landing: 990 };
 
 /**
- * Valores de entrada da criação de sites (página de campanha, home e Sites e marketing).
- * professional: site profissional + Perfil da Empresa no Google. startTotal: criação + domínio + hospedagem.
+ * Preços de entrada da criação de sites (página de campanha, home e Sites e marketing).
+ * professional: site profissional + Perfil da Empresa no Google. Domínio e hospedagem são orçados à parte.
  */
 export const sitePrices = {
   professional: brl(siteValues.professional),
   landing: brl(siteValues.landing),
-  domainYear: brl(siteValues.domainYear),
-  hosting: brl(siteValues.hosting),
-  startTotal: brl(siteValues.professional + siteValues.domainYear + siteValues.hosting),
 };
 
 export type NavGroup = {
