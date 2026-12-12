@@ -9,7 +9,7 @@ import { messages, siteCampaignPath } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Criação de sites profissionais",
   description:
-    `Site profissional com Perfil da Empresa no Google a partir de ${sitePrices.professional} pelo projeto e landing page a partir de ${sitePrices.landing}. Proposta por escrito, layout para aprovação e emissão de nota fiscal. Orçamento pelo WhatsApp.`,
+    `Site profissional com Perfil da Empresa no Google a partir de ${sitePrices.professional} pelo projeto e landing page a partir de ${sitePrices.landing}. Layout para aprovação, emissão de nota fiscal e 90 dias de suporte incluídos. Orçamento pelo WhatsApp.`,
   alternates: { canonical: siteCampaignPath },
 };
 
@@ -42,36 +42,47 @@ const shots = {
   },
 };
 
-const trust = ["Proposta por escrito", "Layout para aprovação", "Emissão de nota fiscal"];
+/** Benefícios exibidos abaixo do preço da oferta principal. */
+const benefits = ["Layout para aprovação", "Emissão de nota fiscal", "90 dias de suporte incluído"];
 
-const formats = [
+/** O que o pacote de site profissional + Perfil da Empresa no Google inclui. */
+const receive = [
   {
-    id: "site-profissional",
-    name: "Site profissional + Perfil da Empresa no Google",
-    price: sitePrices.professional,
-    text: "Para apresentar a empresa, seus serviços e sua região de atendimento em um endereço próprio.",
+    title: "Seu site profissional",
     items: [
-      "Até quatro páginas adaptadas para celular",
-      "Organização das informações e dos materiais fornecidos por você",
-      "Proposta de layout, até duas rodadas de ajustes e publicação",
-      "Botão de WhatsApp e formulário de orçamento, quando previsto na proposta",
-      "Perfil da Empresa no Google: criação para negócios elegíveis ou revisão do perfil existente",
-      "Emissão de nota fiscal",
+      "Até quatro páginas para apresentar a empresa, os serviços e a área de atendimento.",
+      "Layout alinhado à marca, apresentado para aprovação antes da publicação.",
+      "Site adaptado para celular, com botão de WhatsApp e formulário quando previsto na proposta.",
+      "Até duas rodadas de ajustes antes da publicação.",
     ],
   },
   {
-    id: "landing-page",
-    name: "Landing page",
-    price: sitePrices.landing,
-    text: "Para divulgar um único serviço ou receber quem vem de uma campanha.",
+    title: "Publicação e Perfil no Google",
     items: [
-      "Uma página focada em uma oferta, com informações para ajudar o visitante a decidir",
-      "Botão de WhatsApp e versão para celular",
-      "Publicação após aprovação",
-      "Emissão de nota fiscal",
+      "Publicação do site e configuração do domínio e da hospedagem conforme a proposta.",
+      "Criação do Perfil da Empresa no Google para negócios elegíveis ou revisão do perfil existente.",
+      "Organização de categoria, serviços, horários, área de atendimento, fotos fornecidas e contatos disponíveis.",
+      "Orientação na verificação do perfil, quando solicitada pelo Google.",
+    ],
+  },
+  {
+    title: "Suporte após a entrega",
+    items: [
+      "Durante os 90 dias após a publicação, nossa equipe tira dúvidas sobre o site e corrige falhas relacionadas ao que foi entregue, sem custo adicional.",
+      "Você tem um contato da AtuaTI pelo WhatsApp para encaminhar dúvidas e avisar se algo falhar.",
+      "Novas páginas, funcionalidades e manutenção contínua podem ser orçadas separadamente.",
     ],
   },
 ];
+
+const landing = {
+  items: [
+    "Uma página focada em uma oferta, com informações para ajudar o visitante a decidir",
+    "Botão de WhatsApp e versão para celular",
+    "Publicação após aprovação",
+    "Emissão de nota fiscal",
+  ],
+};
 
 const steps = [
   {
@@ -95,7 +106,7 @@ const faq = [
   },
   {
     q: "Já tenho um domínio. Posso usar?",
-    a: "Sim. Se a empresa já tem um domínio, o site pode ser publicado nele.",
+    a: "Sim. Se você já tem domínio, podemos aproveitar o endereço atual.",
   },
   {
     q: "Como funciona a hospedagem?",
@@ -104,6 +115,10 @@ const faq = [
   {
     q: "Quantos ajustes posso pedir?",
     a: "O site profissional inclui até duas rodadas de ajustes no layout. Na landing page, os ajustes previstos constam na proposta. Nos dois formatos, o site só vai ao ar depois da sua aprovação.",
+  },
+  {
+    q: "Tenho suporte depois que o site for publicado?",
+    a: "Sim. O pacote inclui 90 dias de suporte após a publicação para dúvidas sobre o site e correção de falhas relacionadas ao que foi entregue. Se você precisar acrescentar páginas, funcionalidades ou contratar manutenção contínua, a gente monta uma proposta à parte.",
   },
   {
     q: "Vocês emitem nota fiscal?",
@@ -140,6 +155,11 @@ export default function CriacaoDeSitesPage() {
             <a className="hero-offer" href="#site-profissional">
               <span>Site profissional + Perfil da Empresa no Google</span>
               <strong><small>a partir de</small> {sitePrices.professional} <small>pelo projeto</small></strong>
+              <ul className="offer-benefits">
+                {benefits.map((t) => (
+                  <li key={t}><Check size={15} aria-hidden="true" />{t}</li>
+                ))}
+              </ul>
             </a>
             <div className="hero-actions">
               <WhatsAppLink className="btn btn-whatsapp" {...wa} location="hero-campanha">
@@ -149,11 +169,6 @@ export default function CriacaoDeSitesPage() {
                 Ver um projeto na prática <ChevronRight size={17} aria-hidden="true" />
               </a>
             </div>
-            <ul className="trust-line" aria-label="Garantias da contratação">
-              {trust.map((t) => (
-                <li key={t}><Check size={16} aria-hidden="true" />{t}</li>
-              ))}
-            </ul>
           </div>
           <a className="browser-frame hero-preview" href="#projeto-dimudanca" aria-label="dimudanca.com.br: ver o projeto da DiMudança nesta página">
             <BrowserBar address="dimudanca.com.br" />
@@ -217,90 +232,71 @@ export default function CriacaoDeSitesPage() {
 
       <section className="section section-tint" id="precos" aria-labelledby="precos-titulo">
         <div className="wrap">
-          <SectionHead id="precos-titulo" title="Dois formatos, com o escopo definido" />
-          <div className="price-grid">
-            {formats.map((f, i) => (
-              <article key={f.id} id={f.id} className={`price-card${i === 0 ? " price-card-main" : ""}`} aria-labelledby={`${f.id}-titulo`}>
-                <h3 id={`${f.id}-titulo`}>{f.name}</h3>
-                <p className="price"><small>a partir de</small> {f.price}</p>
-                <p className="price-text">{f.text}</p>
+          <SectionHead
+            id="precos-titulo"
+            title={`O que você recebe a partir de ${sitePrices.professional}`}
+            lead="Seu site profissional, seu Perfil da Empresa no Google configurado e a equipe à disposição nos primeiros 90 dias após a publicação."
+          />
+          <div className="receive-grid" id="site-profissional">
+            {receive.map((r) => (
+              <article key={r.title} className="receive-card" aria-labelledby={`${r.title}-t`.replace(/\W+/g, "-")}>
+                <h3 id={`${r.title}-t`.replace(/\W+/g, "-")}>{r.title}</h3>
                 <ul className="check-list">
-                  {f.items.map((it) => (
+                  {r.items.map((it) => (
                     <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
                   ))}
                 </ul>
-                {i === 0 && (
-                  <div className="gbp-box">
-                    <p className="gbp-title"><MapPin size={18} aria-hidden="true" /> Perfil da Empresa no Google</p>
-                    <p>Organizamos o perfil para melhorar suas chances de ser encontrado quando alguém procura pelos seus serviços na região.</p>
-                    <p>
-                      Configuramos categoria, serviços, horários, área de atendimento, fotos fornecidas e links disponíveis, e orientamos
-                      você durante a verificação, quando o Google solicitar.
-                    </p>
-                  </div>
-                )}
               </article>
             ))}
           </div>
-          <p className="price-note">
-            Os valores de entrada valem para o escopo descrito. Redação completa, páginas extras, integrações e manutenção podem ser
-            orçadas à parte. O Perfil da Empresa no Google faz parte da oferta de {sitePrices.professional} e pode ser cotado
-            separadamente para quem contrata uma landing page.
-          </p>
+
+          <aside className="addendum" id="custos" aria-labelledby="custos-titulo">
+            <div>
+              <h3 id="custos-titulo" className="addendum-title">Adendo: domínio e hospedagem</h3>
+              <p>
+                Domínio e hospedagem são pagos à parte. Domínio .com.br: {sitePrices.domainYear} por ano. Hospedagem:{" "}
+                {sitePrices.hosting}, com período de cobertura e condições de renovação informados na proposta. Se você já tem domínio,
+                podemos aproveitar o endereço atual.
+              </p>
+            </div>
+            <div className="addendum-total">
+              <p className="cost-total-label">Custo inicial para começar do zero</p>
+              <p className="cost-total-value"><small>a partir de</small> {sitePrices.startTotal}</p>
+              <ul>
+                <li><span>Site profissional + Perfil no Google</span><strong>{sitePrices.professional}</strong></li>
+                <li><span>Domínio .com.br (primeiro ano)</span><strong>{sitePrices.domainYear}</strong></li>
+                <li><span>Hospedagem</span><strong>{sitePrices.hosting}</strong></li>
+              </ul>
+            </div>
+          </aside>
+
           <div className="actions">
             <WhatsAppLink className="btn btn-whatsapp" {...wa} location="precos">
               <WhatsAppIcon /> Pedir orçamento pelo WhatsApp
             </WhatsAppLink>
           </div>
-        </div>
-      </section>
 
-      <section className="section" id="custos" aria-labelledby="custos-titulo">
-        <div className="wrap">
-          <SectionHead
-            id="custos-titulo"
-            title="Criação, domínio e hospedagem"
-            lead="A criação do site é paga uma vez, pelo projeto. Domínio e hospedagem são custos para manter o site no ar e aparecem separados."
-          />
-          <div className="cost-layout">
-            <ul className="cost-list">
-              <li>
-                <div>
-                  <h3>Criação do site</h3>
-                  <p>Pagamento pelo projeto, conforme o formato escolhido.</p>
-                </div>
-                <p className="cost-value">a partir de {sitePrices.landing}<span>pelo projeto</span></p>
-              </li>
-              <li>
-                <div>
-                  <h3>Domínio personalizado .com.br</h3>
-                  <p>O endereço do site, como suaempresa.com.br.</p>
-                </div>
-                <p className="cost-value">{sitePrices.domainYear}<span>por ano</span></p>
-              </li>
-              <li>
-                <div>
-                  <h3>Hospedagem</h3>
-                  <p>O servidor que mantém o site no ar.</p>
-                </div>
-                <p className="cost-value">{sitePrices.hosting}<span>cobrados à parte</span></p>
-              </li>
-            </ul>
-            <div className="cost-total">
-              <p className="cost-total-label">Para começar do zero com o site profissional</p>
-              <p className="cost-total-value"><small>a partir de</small> {sitePrices.startTotal}</p>
-              <ul>
-                <li><span>Site profissional + Perfil da Empresa no Google</span><strong>{sitePrices.professional}</strong></li>
-                <li><span>Domínio .com.br (primeiro ano)</span><strong>{sitePrices.domainYear}</strong></li>
-                <li><span>Hospedagem</span><strong>{sitePrices.hosting}</strong></li>
-              </ul>
-              <p className="cost-total-note">Se a empresa já tem um domínio, ele pode ser usado e sai dessa soma.</p>
+          <article className="price-card landing-offer" id="landing-page" aria-labelledby="landing-page-titulo">
+            <div>
+              <h3 id="landing-page-titulo">Landing page</h3>
+              <p className="price"><small>a partir de</small> {sitePrices.landing}</p>
+              <p className="price-text">Para divulgar um único serviço ou receber quem vem de uma campanha.</p>
             </div>
-          </div>
+            <ul className="check-list">
+              {landing.items.map((it) => (
+                <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
+              ))}
+            </ul>
+          </article>
+          <p className="price-note">
+            Os valores de entrada valem para o escopo descrito. Redação completa, páginas extras, integrações e manutenção podem ser
+            orçadas à parte. O Perfil da Empresa no Google faz parte da oferta de {sitePrices.professional} e pode ser cotado
+            separadamente para quem contrata uma landing page.
+          </p>
         </div>
       </section>
 
-      <section className="section section-tint" id="como-trabalhamos" aria-labelledby="processo-titulo">
+      <section className="section" id="como-trabalhamos" aria-labelledby="processo-titulo">
         <div className="wrap">
           <SectionHead id="processo-titulo" title="Você vê como o site vai ficar antes de ele ir ao ar." />
           <ol className="team-steps team-steps-3">
@@ -322,7 +318,7 @@ export default function CriacaoDeSitesPage() {
         </div>
       </section>
 
-      <section className="section" id="duvidas" aria-labelledby="duvidas-titulo">
+      <section className="section section-tint" id="duvidas" aria-labelledby="duvidas-titulo">
         <div className="wrap faq-wrap">
           <SectionHead id="duvidas-titulo" title="Dúvidas frequentes" />
           <div className="faq">
