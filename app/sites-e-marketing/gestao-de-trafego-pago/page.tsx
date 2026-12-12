@@ -78,7 +78,7 @@ export default function TrafegoPagoPage() {
               Se a campanha leva para uma oferta específica, com detalhes que não cabem no anúncio, incluímos uma landing page na
               proposta. Quando o objetivo é só iniciar a conversa, o anúncio pode levar direto ao WhatsApp.
             </p>
-            <TextLink href={services.sites.href}>Ver criação de landing pages</TextLink>
+            <TextLink href={`${services.sites.href}#landing-page`}>Ver criação de landing pages</TextLink>
           </div>
         </div>
       </section>

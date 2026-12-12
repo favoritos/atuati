@@ -2,7 +2,7 @@ import Link from "next/link";
 import { securityHref, siteConfig } from "@/lib/site-config";
 import { messages } from "@/lib/whatsapp";
 import { Logo } from "./logo";
-import { WhatsAppLink } from "./whatsapp-link";
+import { PhoneLink, WhatsAppLink } from "./whatsapp-link";
 
 export function Footer() {
   return (
@@ -37,8 +37,11 @@ export function Footer() {
           <ul>
             <li>
               <WhatsAppLink message={messages.general} service="geral" location="rodape">
-                WhatsApp
+                WhatsApp {siteConfig.phone.display}
               </WhatsAppLink>
+            </li>
+            <li>
+              <PhoneLink service="geral" location="rodape">Ligar {siteConfig.phone.display}</PhoneLink>
             </li>
             <li className="footer-coverage">{siteConfig.coverage.summary}</li>
           </ul>

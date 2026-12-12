@@ -18,7 +18,7 @@ export const services = {
   sites: {
     id: "criacao-de-sites",
     name: "Criação de sites e landing pages",
-    href: "/sites-e-marketing#criacao-de-sites",
+    href: "/sites-e-marketing/criacao-de-sites",
     message: "sites",
   },
   presence: {
@@ -53,6 +53,9 @@ export const services = {
   },
 } satisfies Record<string, Service>;
 
+/** Preços de entrada da criação de sites (página de campanha e Sites e marketing). */
+export const sitePrices = { landing: "R$ 1.200", institutional: "R$ 1.800" };
+
 export type NavGroup = {
   label: string;
   href: string;
@@ -76,8 +79,8 @@ export const sitesGroup: NavGroup = {
   href: areas.sites.href,
   overview: { label: "Ver Sites e marketing", href: areas.sites.href },
   items: [
-    { name: "Criação de sites", href: "/sites-e-marketing#site-institucional" },
-    { name: "Landing pages", href: "/sites-e-marketing#landing-page" },
+    { name: "Criação de sites", href: "/sites-e-marketing/criacao-de-sites" },
+    { name: "Landing pages", href: "/sites-e-marketing/criacao-de-sites#landing-page" },
     { name: "Perfil da Empresa no Google", href: "/sites-e-marketing#perfil-no-google" },
     { name: "Gestão de tráfego pago", href: "/sites-e-marketing/gestao-de-trafego-pago" },
   ],
@@ -356,8 +359,8 @@ export const solutionCategories: SolutionCategory[] = [
     name: areas.sites.name,
     href: areas.sites.href,
     items: [
-      { name: "Site institucional", text: "Apresenta seus serviços e recebe contatos pelo WhatsApp.", href: "/sites-e-marketing#site-institucional" },
-      { name: "Landing page", text: "Uma página focada numa campanha ou oferta.", href: "/sites-e-marketing#landing-page" },
+      { name: "Site institucional", text: "Apresenta seus serviços e recebe contatos pelo WhatsApp.", href: "/sites-e-marketing/criacao-de-sites" },
+      { name: "Landing page", text: "Uma página focada numa campanha ou oferta.", href: "/sites-e-marketing/criacao-de-sites#landing-page" },
       { name: "Perfil da Empresa no Google", text: "Sua empresa na busca e no Maps, com as informações certas.", href: "/sites-e-marketing#perfil-no-google" },
       { name: "Google Ads", text: "Anúncios para quem já está procurando o seu serviço.", href: "/sites-e-marketing/gestao-de-trafego-pago#google-ads" },
       { name: "Meta Ads", text: "Divulgação no Instagram e no Facebook para o público certo.", href: "/sites-e-marketing/gestao-de-trafego-pago#meta-ads" },

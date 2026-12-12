@@ -2,28 +2,26 @@
  * Configurações centrais do site da AtuaTI.
  *
  * Tudo o que depende de decisão comercial fica aqui, num único lugar.
- * Os valores podem ser definidos por variáveis de ambiente no momento do build
- * (Amplify → App settings → Environment variables) sem editar código:
+ * O telefone comercial abaixo alimenta todos os links de WhatsApp (wa.me) e de ligação (tel:).
  *
- *   NEXT_PUBLIC_WHATSAPP_NUMBER      Número oficial, só dígitos, com DDI e DDD. Ex.: 5511912345678
- *   NEXT_PUBLIC_GTM_ID               ID do Google Tag Manager (GTM-XXXXXXX). Vazio = sem GTM.
+ *   NEXT_PUBLIC_GTM_ID   ID do Google Tag Manager (GTM-XXXXXXX). Vazio = sem GTM.
  */
 
-/**
- * PENDENTE: o projeto atual não tem número de WhatsApp publicado
- * ("O número de atendimento será conectado aqui").
- * Este valor de reserva é propositalmente inválido (DDD 00) para que nenhuma
- * mensagem chegue a terceiros antes da definição do número oficial.
- */
-export const WHATSAPP_PLACEHOLDER = "5500000000000";
-
-const rawWhatsApp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+/** Telefone comercial da AtuaTI: +55 11 92630-1490. */
+const phone = {
+  /** Só dígitos, com DDI e DDD, para https://wa.me/<número>. */
+  whatsapp: "5511926301490",
+  /** Formato de exibição. */
+  display: "(11) 92630-1490",
+  /** Destino de ligação. */
+  tel: "tel:+5511926301490",
+};
 
 export const siteConfig = {
   name: "AtuaTI",
   url: "https://www.atuati.com.br",
-  whatsappNumber: rawWhatsApp || WHATSAPP_PLACEHOLDER,
-  whatsappIsPlaceholder: !rawWhatsApp,
+  whatsappNumber: phone.whatsapp,
+  phone,
   /** Cobertura confirmada no site atual. */
   coverage: {
     onsite: "São Paulo e região",

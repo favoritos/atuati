@@ -52,6 +52,8 @@ export function SecurityQuote() {
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push({
       event: "whatsapp_click",
+      contact_type: "contato",
+      contact_method: "whatsapp",
       wa_service: "seguranca-eletronica",
       wa_plan: "",
       wa_location: "cotador-seguranca",

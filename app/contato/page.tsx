@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { Breadcrumb, SectionHead } from "@/components/site/blocks";
-import { WhatsAppIcon, WhatsAppLink } from "@/components/site/whatsapp-link";
+import { PhoneLink, WhatsAppIcon, WhatsAppLink } from "@/components/site/whatsapp-link";
 import { services } from "@/lib/catalog";
 import { siteConfig } from "@/lib/site-config";
 import { messages } from "@/lib/whatsapp";
@@ -35,6 +35,9 @@ export default function ContatoPage() {
             <WhatsAppLink className="btn btn-whatsapp" message={messages.general} service="geral" location="hero-contato">
               <WhatsAppIcon /> Pedir orçamento pelo WhatsApp
             </WhatsAppLink>
+            <PhoneLink className="btn btn-ghost" service="geral" location="hero-contato">
+              <Phone size={18} aria-hidden="true" /> Ligar {siteConfig.phone.display}
+            </PhoneLink>
           </div>
         </div>
       </section>

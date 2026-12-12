@@ -44,18 +44,20 @@ export function FloatingWhatsApp() {
     };
   }, [pathname]);
 
+  const campaign = pathname === "/sites-e-marketing/criacao-de-sites";
+
   return (
     <a
       className="wa-float"
       data-hidden={hidden ? "" : undefined}
       aria-hidden={hidden ? true : undefined}
       tabIndex={hidden ? -1 : undefined}
-      href={whatsappUrl(messages.general)}
+      href={whatsappUrl(campaign ? messages.siteCampaign : messages.general)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar com a AtuaTI pelo WhatsApp"
       data-wa=""
-      data-wa-service="geral"
+      data-wa-service={campaign ? "criacao-de-sites" : "geral"}
       data-wa-location="flutuante"
     >
       <WhatsAppIcon size={28} />

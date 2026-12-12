@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { navGroups, navItems } from "@/lib/catalog";
+import { siteConfig } from "@/lib/site-config";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
 import { Logo } from "./logo";
+import { PhoneLink } from "./whatsapp-link";
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 
@@ -237,6 +239,9 @@ export function Header() {
             >
               Pedir orçamento pelo WhatsApp
             </a>
+            <PhoneLink className="m-phone" service="geral" location="menu-movel" onClick={close}>
+              Ligar {siteConfig.phone.display}
+            </PhoneLink>
           </li>
         </ul>
       </nav>

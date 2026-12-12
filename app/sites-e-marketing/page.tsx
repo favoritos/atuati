@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check, Globe, LayoutTemplate, MapPin, MessageCircle, Users } from "lucide-react";
 import { ChoiceCards, ContactBand, PageHero, SectionHead, TextLink, photos } from "@/components/site/blocks";
 import { WhatsAppIcon, WhatsAppLink } from "@/components/site/whatsapp-link";
-import { services } from "@/lib/catalog";
+import { services, sitePrices } from "@/lib/catalog";
 import { messages } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function SitesMarketingPage() {
       >
         <ChoiceCards
           choices={[
-            { label: "Quero criar ou melhorar meu site", text: "Sites, landing pages e presença no Google", href: "#criacao-de-sites" },
+            { label: "Quero criar ou melhorar meu site", text: `Landing page a partir de ${sitePrices.landing}, site a partir de ${sitePrices.institutional}`, href: services.sites.href },
             { label: "Quero anunciar minha empresa", text: "Gestão de tráfego pago no Google, Instagram e Facebook", href: services.ads.href },
           ]}
         />
@@ -64,6 +64,13 @@ export default function SitesMarketingPage() {
             <WhatsAppLink className="btn btn-secondary" message={messages.landing} service="landing-page" location="secao-sites">
               Pedir orçamento de landing page
             </WhatsAppLink>
+          </div>
+          <div className="note note-link">
+            <p>
+              <strong>Landing page a partir de {sitePrices.landing} e site institucional a partir de {sitePrices.institutional}.</strong> Veja o que cada formato
+              inclui, como a equipe trabalha e um site que criamos.
+            </p>
+            <TextLink href={services.sites.href}>Ver preços e detalhes da criação de sites</TextLink>
           </div>
         </div>
       </section>

@@ -1,11 +1,5 @@
 import type { NextConfig } from "next";
 
-if (!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) {
-  console.warn(
-    "\n[AtuaTI] NEXT_PUBLIC_WHATSAPP_NUMBER não definido: os botões de WhatsApp usam um número de reserva inválido. Defina o número oficial antes de publicar.\n",
-  );
-}
-
 const nextConfig: NextConfig = {
   async redirects() {
     return [

@@ -12,6 +12,8 @@ export function whatsappUrl(message?: string) {
 export const messages = {
   general: "Olá! Vim pelo site da AtuaTI e gostaria de conversar sobre um orçamento.",
   sites: "Olá! Quero criar ou melhorar o site da minha empresa. Podem me ajudar?",
+  /** Página de campanha /sites-e-marketing/criacao-de-sites. */
+  siteCampaign: "Olá! Vim pela página de criação de sites da AtuaTI e gostaria de pedir um orçamento para o meu negócio.",
   landing: "Olá! Preciso de uma landing page para uma campanha. Podem me ajudar?",
   presence: "Olá! Quero organizar o Perfil da Empresa no Google e as redes sociais da minha empresa.",
   bundle: "Olá! Tenho interesse no pacote Site + Perfil da Empresa no Google + WhatsApp.",
