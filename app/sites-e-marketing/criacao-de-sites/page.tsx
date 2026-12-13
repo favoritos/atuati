@@ -173,6 +173,9 @@ export default function CriacaoDeSitesPage() {
               <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="hero-campanha">
                 <WhatsAppIcon /> Quero minha landing page
               </WhatsAppLink>
+              <a className="hero-link" href="#landing-page">
+                Ver o que está incluso <ChevronRight size={17} aria-hidden="true" />
+              </a>
               <a className="hero-link" href="#projeto-dimudanca">
                 Ver um projeto na prática <ChevronRight size={17} aria-hidden="true" />
               </a>
@@ -183,10 +186,13 @@ export default function CriacaoDeSitesPage() {
               <ChevronRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <a className="browser-frame hero-preview" href="#projeto-dimudanca" aria-label="dimudanca.com.br: ver o projeto da DiMudança nesta página">
-            <BrowserBar address="dimudanca.com.br" />
-            <Photo image={shots.desktop} sizes="(max-width: 900px) 100vw, 46vw" priority />
-          </a>
+          <figure className="hero-figure">
+            <a className="browser-frame hero-preview" href="#projeto-dimudanca" aria-label="dimudanca.com.br: ver o projeto da DiMudança nesta página">
+              <BrowserBar address="dimudanca.com.br" />
+              <Photo image={shots.desktop} sizes="(max-width: 900px) 100vw, 46vw" priority />
+            </a>
+            <figcaption className="hero-caption">DiMudança · Projeto personalizado da AtuaTI</figcaption>
+          </figure>
         </div>
       </section>
 
