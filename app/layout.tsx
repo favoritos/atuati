@@ -15,8 +15,12 @@ export const metadata: Metadata = {
   },
   description:
     "Criamos sites e campanhas para atrair clientes e cuidamos dos sistemas, computadores e redes de pequenas empresas. Atendimento presencial em São Paulo e região, e remoto.",
-  // "?v=2" força os navegadores a buscar o ícone novo (eles guardam favicons em cache por muito tempo).
-  icons: { icon: "/favicon.svg?v=2", shortcut: "/favicon.svg?v=2" },
+  // Símbolo do logo (A + TI). O favicon.ico fica em app/ e o Next o inclui sozinho.
+  // "?v=3" força os navegadores a buscar o ícone novo (eles guardam favicons em cache por muito tempo).
+  icons: {
+    icon: [{ url: "/favicon.svg?v=3", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180" }],
+  },
   openGraph: { type: "website", locale: "pt_BR", siteName: "AtuaTI" },
 };
 
