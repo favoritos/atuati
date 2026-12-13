@@ -34,7 +34,7 @@ export default function SitesMarketingPage() {
       >
         <ChoiceCards
           choices={[
-            { label: "Quero criar ou melhorar meu site", text: `Site + Perfil da Empresa no Google a partir de ${sitePrices.professional}, landing page a partir de ${sitePrices.landing}`, href: services.sites.href },
+            { label: "Quero criar ou melhorar meu site", text: `Site + Perfil da Empresa no Google a partir de ${sitePrices.professional}, landing page por ${sitePrices.landing}`, href: services.sites.href },
             { label: "Quero anunciar minha empresa", text: "Gestão de tráfego pago no Google, Instagram e Facebook", href: services.ads.href },
           ]}
         />
@@ -67,7 +67,7 @@ export default function SitesMarketingPage() {
           </div>
           <div className="note note-link">
             <p>
-              <strong>Site profissional + Perfil da Empresa no Google a partir de {sitePrices.professional} e landing page a partir de {sitePrices.landing}.</strong>{" "}
+              <strong>Site profissional + Perfil da Empresa no Google a partir de {sitePrices.professional} e landing page por {sitePrices.landing}.</strong>{" "}
               Veja o que cada formato inclui e um projeto que criamos.
             </p>
             <TextLink href={services.sites.href}>Ver preços e detalhes da criação de sites</TextLink>

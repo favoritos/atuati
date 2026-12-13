@@ -7,14 +7,22 @@ import { siteConfig } from "@/lib/site-config";
 import { messages, siteCampaignPath } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Criação de sites profissionais",
+  title: `Landing page profissional por ${sitePrices.landing}`,
   description:
-    `Site profissional com Perfil da Empresa no Google a partir de ${sitePrices.professional} pelo projeto e landing page a partir de ${sitePrices.landing}. Layout para aprovação, emissão de nota fiscal e 90 dias de suporte incluídos. Orçamento pelo WhatsApp.`,
+    `Landing page profissional por ${sitePrices.landing} para apresentar seu serviço e receber pedidos de orçamento pelo WhatsApp. Site profissional + Perfil da Empresa no Google a partir de ${sitePrices.professional}, com 90 dias de suporte. Atendimento online em todo o Brasil.`,
   alternates: { canonical: siteCampaignPath },
 };
 
-/** Todos os botões comerciais desta página abrem o WhatsApp com a mensagem da campanha. */
+/** Contato geral da campanha (fechamento); cada pacote tem o próprio botão e a própria mensagem. */
 const wa = { message: messages.siteCampaign, service: "criacao-de-sites" };
+const waLanding = {
+  message: `Olá! Vim pelo site da AtuaTI e tenho interesse na landing page de ${sitePrices.landing}. Quero divulgar um serviço da minha empresa.`,
+  service: "landing-page",
+};
+const waProfessional = {
+  message: `Olá! Vim pelo site da AtuaTI e tenho interesse no site profissional + Perfil da Empresa no Google, a partir de ${sitePrices.professional}.`,
+  service: "site-profissional",
+};
 
 const dimudancaUrl = "https://dimudanca.com.br/";
 
@@ -42,7 +50,7 @@ const shots = {
   },
 };
 
-/** Benefícios exibidos abaixo do preço da oferta principal. */
+/** Benefícios exibidos abaixo do preço do site profissional. */
 const benefits = ["Layout para aprovação", "Emissão de nota fiscal", "90 dias de suporte incluído"];
 
 /** O que o pacote de site profissional + Perfil da Empresa no Google inclui. */
@@ -75,10 +83,13 @@ const receive = [
   },
 ];
 
+/** O que a landing page de preço fechado inclui. */
 const landing = {
   items: [
-    "Uma página focada em uma oferta, com informações para ajudar o visitante a decidir",
-    "Botão de WhatsApp e versão para celular",
+    "Uma página para divulgar uma oferta ou serviço",
+    "Layout adaptado para celular",
+    "Botão de WhatsApp",
+    "Uma rodada de ajustes",
     "Publicação após aprovação",
     "Emissão de nota fiscal",
   ],
@@ -105,7 +116,19 @@ const steps = [
 const faq = [
   {
     q: "Em quanto tempo meu site fica pronto?",
-    a: `A previsão para colocar seu site no ar é de ${siteDeadline}. O prazo começa quando você aprova a proposta e nos envia as informações combinadas sobre a empresa, como o logo, as fotos e os serviços que quer divulgar. Durante o projeto, você vê o layout e pode pedir ajustes antes da publicação.`,
+    a: `No site profissional, a previsão para colocar seu site no ar é de ${siteDeadline}. O prazo começa quando você aprova a proposta e nos envia as informações combinadas sobre a empresa, como o logo, as fotos e os serviços que quer divulgar. Na landing page, o prazo é informado na proposta.`,
+  },
+  {
+    q: "O que preciso enviar para a landing page?",
+    a: "Os textos e as fotos do serviço que você quer divulgar. Se você precisar de redação, ela é orçada à parte.",
+  },
+  {
+    q: "Quantos ajustes posso pedir?",
+    a: "A landing page inclui uma rodada de ajustes. O site profissional inclui até duas rodadas de ajustes antes da publicação. Nos dois pacotes, a publicação acontece depois da sua aprovação.",
+  },
+  {
+    q: "Tenho suporte depois que o site for publicado?",
+    a: "No site profissional, sim: o pacote inclui 90 dias de suporte após a publicação para dúvidas sobre o site e correção de falhas relacionadas ao que foi entregue. Na landing page, o suporte após a publicação é combinado na proposta. Se você precisar acrescentar páginas, funcionalidades ou contratar manutenção contínua, a gente monta uma proposta à parte.",
   },
   {
     q: "Já tenho um domínio. Posso usar?",
@@ -114,14 +137,6 @@ const faq = [
   {
     q: "Como funciona a hospedagem?",
     a: "Domínio e hospedagem são orçados à parte, conforme o que sua empresa já tem. As condições aparecem na proposta.",
-  },
-  {
-    q: "Quantos ajustes posso pedir?",
-    a: "O site profissional inclui até duas rodadas de ajustes no layout. Na landing page, os ajustes previstos constam na proposta. Nos dois formatos, o site só vai ao ar depois da sua aprovação.",
-  },
-  {
-    q: "Tenho suporte depois que o site for publicado?",
-    a: "Sim. O pacote inclui 90 dias de suporte após a publicação para dúvidas sobre o site e correção de falhas relacionadas ao que foi entregue. Se você precisar acrescentar páginas, funcionalidades ou contratar manutenção contínua, a gente monta uma proposta à parte.",
   },
   {
     q: "Vocês emitem nota fiscal?",
@@ -147,32 +162,26 @@ export default function CriacaoDeSitesPage() {
           <div className="hero-copy">
             <Breadcrumb items={[{ label: "Nossos serviços", href: "/servicos" }, { label: "Sites e marketing", href: "/sites-e-marketing" }, { label: "Criação de sites" }]} />
             <p className="eyebrow"><span aria-hidden="true" />Criação de sites profissionais</p>
-            <h1>Seu negócio no Google. Seu site pronto para receber orçamentos.</h1>
+            <h1>Landing page profissional por {sitePrices.landing}</h1>
             <div className="campaign-lead">
               <p className="hero-lead">
-                Quando alguém recebe uma indicação, pesquisa sua empresa ou clica num anúncio, precisa entender o que você oferece e
-                como contratar. A AtuaTI cria seu site, configura seu Perfil da Empresa no Google e organiza o caminho até o WhatsApp,
-                para que pedir um orçamento seja simples.
+                Uma página para apresentar seu serviço e facilitar pedidos de orçamento pelo WhatsApp. Atendimento online em todo o
+                Brasil.
               </p>
             </div>
-            <a className="hero-offer" href="#site-profissional">
-              <span>Site profissional + Perfil da Empresa no Google</span>
-              <strong><small>a partir de</small> {sitePrices.professional} <small>pelo projeto</small></strong>
-              <em className="offer-deadline"><CalendarClock size={18} aria-hidden="true" /> Seu site no ar em {siteDeadline}, conforme o projeto.</em>
-              <ul className="offer-benefits">
-                {benefits.map((t) => (
-                  <li key={t}><Check size={15} aria-hidden="true" />{t}</li>
-                ))}
-              </ul>
-            </a>
             <div className="hero-actions">
-              <WhatsAppLink className="btn btn-whatsapp" {...wa} location="hero-campanha">
-                <WhatsAppIcon /> Pedir orçamento pelo WhatsApp
+              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="hero-campanha">
+                <WhatsAppIcon /> Quero minha landing page
               </WhatsAppLink>
               <a className="hero-link" href="#projeto-dimudanca">
                 Ver um projeto na prática <ChevronRight size={17} aria-hidden="true" />
               </a>
             </div>
+            <a className="hero-alt" href="#site-profissional">
+              <span>Precisa de um site completo?</span>
+              <strong>Site profissional + Perfil da Empresa no Google a partir de {sitePrices.professional}</strong>
+              <ChevronRight size={17} aria-hidden="true" />
+            </a>
           </div>
           <a className="browser-frame hero-preview" href="#projeto-dimudanca" aria-label="dimudanca.com.br: ver o projeto da DiMudança nesta página">
             <BrowserBar address="dimudanca.com.br" />
@@ -192,7 +201,7 @@ export default function CriacaoDeSitesPage() {
                 <img src={shots.quote.src} srcSet={shots.quote.srcSet} sizes="(max-width: 900px) 100vw, 600px" alt={shots.quote.alt} width={shots.quote.width} height={shots.quote.height} loading="lazy" decoding="async" />
               </figure>
               <div className="feature-case-body">
-                <p className="project-label">Projeto real</p>
+                <p className="project-label">Exemplo de projeto da AtuaTI</p>
                 <h3 id="dimudanca-titulo">DiMudança — Carretos e mudanças</h3>
                 <p>
                   Uma mudança começa com várias perguntas: o que vai ser transportado, de onde sai, para onde vai e se o acesso tem
@@ -201,6 +210,9 @@ export default function CriacaoDeSitesPage() {
                 <p>
                   O visitante seleciona os móveis por cômodo, informa os endereços, a data e os serviços de que precisa. No fim, abre o
                   WhatsApp com o pedido já estruturado.
+                </p>
+                <p className="case-scope">
+                  Escopo deste projeto: site com orçamento detalhado por cômodo, definido em proposta própria para a DiMudança.
                 </p>
                 <a className="btn btn-secondary" href={dimudancaUrl} target="_blank" rel="noopener noreferrer">
                   Ver o site da DiMudança <ArrowUpRight size={18} aria-hidden="true" />
@@ -236,49 +248,69 @@ export default function CriacaoDeSitesPage() {
 
       <section className="section section-tint" id="precos" aria-labelledby="precos-titulo">
         <div className="wrap">
-          <SectionHead
-            id="precos-titulo"
-            title={`O que você recebe a partir de ${sitePrices.professional}`}
-            lead="Seu site profissional, seu Perfil da Empresa no Google configurado e a equipe à disposição nos primeiros 90 dias após a publicação."
-          />
-          <div className="receive-grid" id="site-profissional">
-            {receive.map((r) => (
-              <article key={r.title} className="receive-card" aria-labelledby={`${r.title}-t`.replace(/\W+/g, "-")}>
-                <h3 id={`${r.title}-t`.replace(/\W+/g, "-")}>{r.title}</h3>
-                <ul className="check-list">
-                  {r.items.map((it) => (
-                    <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <p className="addendum">Domínio e hospedagem são orçados à parte, conforme o que sua empresa já tem.</p>
-
-          <div className="actions">
-            <WhatsAppLink className="btn btn-whatsapp" {...wa} location="precos">
-              <WhatsAppIcon /> Pedir orçamento pelo WhatsApp
-            </WhatsAppLink>
-          </div>
+          <SectionHead id="precos-titulo" title="Pacotes e preços" lead="Escolha entre uma página para divulgar um serviço ou um site completo com o Perfil da Empresa no Google." />
 
           <article className="price-card landing-offer" id="landing-page" aria-labelledby="landing-page-titulo">
             <div>
               <h3 id="landing-page-titulo">Landing page</h3>
-              <p className="price"><small>a partir de</small> {sitePrices.landing}</p>
-              <p className="price-text">Para divulgar um único serviço ou receber quem vem de uma campanha.</p>
+              <p className="price">{sitePrices.landing}</p>
+              <p className="price-text">Uma página para divulgar uma oferta ou serviço e receber pedidos de orçamento pelo WhatsApp.</p>
+              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="precos-landing">
+                <WhatsAppIcon /> Quero minha landing page
+              </WhatsAppLink>
             </div>
-            <ul className="check-list">
-              {landing.items.map((it) => (
-                <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
-              ))}
-            </ul>
+            <div>
+              <ul className="check-list">
+                {landing.items.map((it) => (
+                  <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
+                ))}
+              </ul>
+              <p className="landing-terms">
+                Você fornece os textos e as fotos. Redação, integrações, domínio e hospedagem são tratados à parte, conforme a proposta.
+              </p>
+            </div>
           </article>
-          <p className="price-note">
-            Os valores de entrada valem para o escopo descrito. Redação completa, páginas extras, integrações e manutenção podem ser
-            orçadas à parte. O Perfil da Empresa no Google faz parte da oferta de {sitePrices.professional} e pode ser cotado
-            separadamente para quem contrata uma landing page.
-          </p>
+
+          <article className="package" id="site-profissional" aria-labelledby="site-profissional-titulo">
+            <div className="package-head">
+              <div>
+                <h3 id="site-profissional-titulo">Site profissional + Perfil da Empresa no Google</h3>
+                <p className="price"><small>a partir de</small> {sitePrices.professional}</p>
+                <p className="price-text">
+                  Seu site profissional, seu Perfil da Empresa no Google configurado e a equipe à disposição nos primeiros 90 dias após a
+                  publicação.
+                </p>
+              </div>
+              <div className="package-meta">
+                <p className="offer-deadline"><CalendarClock size={18} aria-hidden="true" /> Seu site no ar em {siteDeadline}, conforme o projeto.</p>
+                <ul className="package-benefits">
+                  {benefits.map((t) => (
+                    <li key={t}><Check size={16} aria-hidden="true" />{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="receive-grid">
+              {receive.map((r) => (
+                <article key={r.title} className="receive-card" aria-labelledby={`${r.title}-t`.replace(/\W+/g, "-")}>
+                  <h4 id={`${r.title}-t`.replace(/\W+/g, "-")}>{r.title}</h4>
+                  <ul className="check-list">
+                    {r.items.map((it) => (
+                      <li key={it}><Check size={18} aria-hidden="true" /><span>{it}</span></li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <div className="actions">
+              <WhatsAppLink className="btn btn-whatsapp" {...waProfessional} location="precos-site-profissional">
+                <WhatsAppIcon /> Quero o site profissional
+              </WhatsAppLink>
+            </div>
+          </article>
+
+          <p className="addendum">Domínio e hospedagem são orçados à parte, conforme o que sua empresa já tem.</p>
+          <p className="price-note">O Perfil da Empresa no Google faz parte do site profissional e pode ser cotado à parte para quem contrata a landing page.</p>
         </div>
       </section>
 
@@ -287,7 +319,7 @@ export default function CriacaoDeSitesPage() {
           <SectionHead
             id="processo-titulo"
             title="Você vê como o site vai ficar antes de ele ir ao ar."
-            lead={`No site institucional, todo o processo leva de ${siteDeadline} até a publicação, conforme o projeto. A verificação do Perfil da Empresa no Google segue o processo do próprio Google.`}
+            lead={`No site profissional, todo o processo leva de ${siteDeadline} até a publicação, conforme o projeto. Na landing page, o prazo é informado na proposta. A verificação do Perfil da Empresa no Google segue o processo do próprio Google.`}
           />
           <ol className="team-steps team-steps-3">
             {steps.map((s, i) => (
