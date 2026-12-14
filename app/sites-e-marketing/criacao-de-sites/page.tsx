@@ -170,7 +170,7 @@ export default function CriacaoDeSitesPage() {
               </p>
             </div>
             <div className="hero-actions">
-              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="hero-campanha">
+              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="hero-campanha" adsConversion>
                 <WhatsAppIcon /> Quero minha landing page
               </WhatsAppLink>
               <a className="hero-link" href="#landing-page">
@@ -261,7 +261,7 @@ export default function CriacaoDeSitesPage() {
               <h3 id="landing-page-titulo">Landing page</h3>
               <p className="price">{sitePrices.landing}</p>
               <p className="price-text">Uma página para divulgar uma oferta ou serviço e receber pedidos de orçamento pelo WhatsApp.</p>
-              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="precos-landing">
+              <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="precos-landing" adsConversion>
                 <WhatsAppIcon /> Quero minha landing page
               </WhatsAppLink>
             </div>

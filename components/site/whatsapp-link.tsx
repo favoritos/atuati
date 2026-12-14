@@ -13,10 +13,12 @@ type Props = {
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
+  /** Também envia a conversão "Clique no WhatsApp – AtuaTI" do Google Ads (ver ClickTracking). */
+  adsConversion?: boolean;
 };
 
 /** Link de WhatsApp. O clique é registrado uma única vez pelo ClickTracking. */
-export function WhatsAppLink({ message, service, plan, location, className, children, ariaLabel }: Props) {
+export function WhatsAppLink({ message, service, plan, location, className, children, ariaLabel, adsConversion }: Props) {
   return (
     <a
       href={whatsappUrl(message)}
@@ -28,6 +30,7 @@ export function WhatsAppLink({ message, service, plan, location, className, chil
       data-wa-service={service}
       data-wa-plan={plan}
       data-wa-location={location}
+      data-ads-conversion={adsConversion ? "" : undefined}
     >
       {children}
     </a>

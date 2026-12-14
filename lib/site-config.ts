@@ -22,6 +22,17 @@ const phone = {
 const gtmRaw = (process.env.NEXT_PUBLIC_GTM_ID || "GTM-5QTBXZZ2").trim();
 const gtmId = /^GTM-[A-Z0-9]+$/.test(gtmRaw) ? gtmRaw : "";
 
+/**
+ * Google Ads (a tag AW-18406821179 é carregada pelo contêiner do Tag Manager acima).
+ * whatsappConversionLabel: rótulo da ação de conversão "Clique no WhatsApp – AtuaTI",
+ * copiado do Google Ads (Metas > Conversões > a ação > Configuração da tag > send_to,
+ * a parte depois da barra). Vazio = nenhuma conversão é enviada.
+ */
+const googleAds = {
+  id: "AW-18406821179",
+  whatsappConversionLabel: "wWRFCL3CvMwdELuah8IE",
+};
+
 export const siteConfig = {
   name: "AtuaTI",
   url: "https://www.atuati.com.br",
@@ -38,6 +49,7 @@ export const siteConfig = {
     page: "/seguranca-eletronica",
   },
   gtmId,
+  googleAds,
 } as const;
 
 /** Menu, home e página de serviços sempre abrem a página interna de Segurança eletrônica. */
