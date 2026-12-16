@@ -30,7 +30,7 @@ const gtmId = /^GTM-[A-Z0-9]+$/.test(gtmRaw) ? gtmRaw : "";
  */
 const googleAds = {
   id: "AW-18406821179",
-  whatsappConversionLabel: "wWRFCL3CvMwdELuah8IE",
+  whatsappConversionLabel: "wWRFCL3CvMwdELuah8lE",
 };
 
 export const siteConfig = {

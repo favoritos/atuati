@@ -2,13 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import { securityServices } from "@/lib/catalog";
+import { pushEvent, sendWhatsAppConversion } from "@/lib/tracking";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./whatsapp-link";
 
 const propertyTypes = ["Comércio ou loja", "Escritório ou consultório", "Residência", "Condomínio", "Outro"];
 const cameraCounts = ["Ainda não sei", "1 a 4 câmeras", "5 a 8 câmeras", "9 a 16 câmeras", "Mais de 16 câmeras"];
-
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
 /** Cotador guiado: monta um resumo e abre a conversa no WhatsApp. Nada é enviado a um servidor. */
 export function SecurityQuote() {
@@ -48,9 +47,7 @@ export function SecurityQuote() {
       first?.focus();
       return;
     }
-    const w = window as DataLayerWindow;
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({
+    pushEvent({
       event: "whatsapp_click",
       contact_type: "contato",
       contact_method: "whatsapp",
@@ -59,6 +56,7 @@ export function SecurityQuote() {
       wa_location: "cotador-seguranca",
       page_path: window.location.pathname,
     });
+    sendWhatsAppConversion();
     window.open(whatsappUrl(buildMessage()), "_blank", "noopener,noreferrer");
   }
 
