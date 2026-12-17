@@ -35,6 +35,7 @@ const googleAds = {
 
 export const siteConfig = {
   name: "AtuaTI",
+  cnpj: "70.636.722/0001-12",
   url: "https://www.atuati.com.br",
   whatsappNumber: phone.whatsapp,
   phone,

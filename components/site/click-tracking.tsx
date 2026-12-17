@@ -3,6 +3,10 @@
 import { useEffect } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { pushEvent, sendWhatsAppConversion } from "@/lib/tracking";
+import { siteCampaignPath } from "@/lib/whatsapp";
+
+/** Páginas de destino das campanhas: nelas, todo link de WhatsApp conta como conversão. */
+const campaignPages: string[] = [siteConfig.security.page, siteCampaignPath];
 
 /**
  * Registra cliques de contato com um único listener delegado, para não duplicar eventos:
@@ -13,8 +17,8 @@ import { pushEvent, sendWhatsAppConversion } from "@/lib/tracking";
  *
  * Também enviam, no mesmo clique, a conversão "Clique no WhatsApp – AtuaTI" do Google Ads:
  * - links com data-ads-conversion, em qualquer página;
- * - todos os links de WhatsApp da página de Segurança eletrônica (destino da campanha de
- *   câmeras), inclusive cabeçalho, menu, rodapé e botão flutuante.
+ * - todos os links de WhatsApp das páginas de campanha (Segurança eletrônica e Criação de
+ *   sites), inclusive cabeçalho, menu, rodapé e botão flutuante.
  * O formulário de orçamento não é um link e envia a própria conversão (ver SecurityQuote).
  */
 export function ClickTracking() {
@@ -34,8 +38,8 @@ export function ClickTracking() {
         wa_location: link.dataset.waLocation ?? "",
         page_path: path,
       });
-      const onSecurityPage = path.replace(/\/$/, "") === siteConfig.security.page;
-      if (!isPhone && (onSecurityPage || link.hasAttribute("data-ads-conversion"))) sendWhatsAppConversion();
+      const onCampaignPage = campaignPages.includes(path.replace(/\/$/, ""));
+      if (!isPhone && (onCampaignPage || link.hasAttribute("data-ads-conversion"))) sendWhatsAppConversion();
     }
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

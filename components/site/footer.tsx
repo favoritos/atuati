@@ -48,8 +48,8 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-bottom">
-        <span>© {new Date().getFullYear()} AtuaTI. Todos os direitos reservados.</span>
-        <span>Fotos: Unsplash.</span>
+        <span>© {new Date().getFullYear()} AtuaTI. Todos os direitos reservados. CNPJ {siteConfig.cnpj}</span>
+        <span>Fotos: Unsplash e Wikimedia Commons.</span>
       </div>
     </footer>
   );
