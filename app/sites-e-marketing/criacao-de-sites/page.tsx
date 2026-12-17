@@ -19,6 +19,11 @@ const waLanding = {
   message: `Olá! Vim pelo site da AtuaTI e tenho interesse na landing page de ${sitePrices.landing}. Quero divulgar um serviço da minha empresa.`,
   service: "landing-page",
 };
+/** Botão dos modelos: pede uma landing page como as mostradas. */
+const waModels = {
+  message: `Olá! Vi os modelos no site da AtuaTI e gostaria de uma landing page para o meu negócio, no valor de ${sitePrices.landing}.`,
+  service: "landing-page",
+};
 const waProfessional = {
   message: `Olá! Vim pelo site da AtuaTI e tenho interesse no site profissional + Perfil da Empresa no Google, a partir de ${sitePrices.professional}.`,
   service: "site-profissional",
@@ -255,7 +260,7 @@ export default function CriacaoDeSitesPage() {
             ))}
           </ul>
           <div className="actions">
-            <WhatsAppLink className="btn btn-whatsapp" {...waLanding} location="modelos">
+            <WhatsAppLink className="btn btn-whatsapp" {...waModels} location="modelos">
               <WhatsAppIcon /> Quero uma página assim
             </WhatsAppLink>
           </div>
