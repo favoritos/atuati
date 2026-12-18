@@ -97,6 +97,7 @@ export default function ServicosPage() {
         title={areas.support.name}
         text="Para resolver um problema agora ou ter suporte todo mês para a equipe."
         items={[
+          { label: services.managedIt.name, text: "Servidores Windows e Linux, redes, backup e suporte mensal.", href: services.managedIt.href },
           { label: "Atendimento avulso", text: "Computadores, softwares, Wi-Fi, redes e cabeamento.", href: services.support.href },
           { label: "Instalação e atualização de sistemas", text: "Instalação, configuração e atualização assistida.", href: services.systems.href },
           { label: "Service Desk", text: "Planos Essencial, Equipe e Gerenciado.", href: `${services.serviceDesk.href}#planos` },

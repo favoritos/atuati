@@ -41,7 +41,7 @@ export default function SuporteTiPage() {
         <ChoiceCards
           choices={[
             { label: "Preciso resolver um problema", text: "Suporte avulso, remoto ou presencial", href: `#${services.support.id}` },
-            { label: "Quero suporte mensal para minha equipe", text: "Service Desk e planos", href: services.serviceDesk.href },
+            { label: "Quero a TI da empresa cuidada todo mês", text: "Suporte, servidores, redes e backup", href: services.managedIt.href },
           ]}
         />
       </PageHero>

@@ -22,6 +22,8 @@ export const messages = {
   network: "Olá! Preciso de ajuda com a rede, o Wi-Fi ou o cabeamento da minha empresa.",
   systems: "Olá! Preciso instalar ou atualizar um sistema na minha empresa. Podem me ajudar?",
   serviceDesk: "Olá! Quero suporte mensal de TI para a minha equipe. Podem me explicar os planos?",
+  /** Página de campanha /suporte-de-ti/gestao-de-ti. */
+  managedIt: "Olá! Vim pelo site da AtuaTI e quero uma proposta de suporte e gestão de TI para a minha empresa.",
   security: "Olá! Quero um orçamento de segurança eletrônica (câmeras, interfone, alarme ou controle de acesso).",
 } as const;
 
@@ -30,12 +32,15 @@ export type MessageKey = keyof typeof messages;
 /** Rota da página de campanha de criação de sites. */
 export const siteCampaignPath = "/sites-e-marketing/criacao-de-sites";
 
+/** Rota da página de campanha de suporte e gestão de TI. */
+export const managedItPath = "/suporte-de-ti/gestao-de-ti";
+
 /**
  * Mensagem e serviço dos contatos globais (cabeçalho, rodapé e botão flutuante).
- * Na página de campanha, eles mantêm a mensagem específica de criação de sites.
+ * Nas páginas de campanha, eles mantêm a mensagem específica do serviço.
  */
 export function pageContact(pathname: string | null) {
-  return pathname === siteCampaignPath
-    ? { message: messages.siteCampaign, service: "criacao-de-sites" }
-    : { message: messages.general, service: "geral" };
+  if (pathname === siteCampaignPath) return { message: messages.siteCampaign, service: "criacao-de-sites" };
+  if (pathname === managedItPath) return { message: messages.managedIt, service: "gestao-de-ti" };
+  return { message: messages.general, service: "geral" };
 }

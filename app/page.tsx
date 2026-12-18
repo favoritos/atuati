@@ -55,6 +55,7 @@ export default function Home() {
             <p className="hero-notes">
               <span><BadgeCheck size={16} aria-hidden="true" /> Atendimento remoto e presencial</span>
               <span><BadgeCheck size={16} aria-hidden="true" /> São Paulo e região</span>
+              <span><BadgeCheck size={16} aria-hidden="true" /> Atendimento 24 horas</span>
             </p>
           </div>
 

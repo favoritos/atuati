@@ -110,6 +110,7 @@ export default function ServiceDeskPage() {
             ))}
           </div>
           <div className="plans-foot">
+            <TextLink href={services.managedIt.href}>Também preciso de servidores, redes e backup</TextLink>
             <TextLink href={services.support.href}>Preciso apenas de um atendimento avulso</TextLink>
           </div>
         </div>

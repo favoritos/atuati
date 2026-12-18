@@ -440,7 +440,7 @@ main:focus { outline: none; }
 .crit .v-yes { color: var(--ok); }
 .crit .v-no { color: var(--muted); font-weight: 600; }
 .plan-cta { display: flex; align-items: end; padding-block: 8px 28px; }
-.plans-foot { margin-top: 32px; text-align: center; }
+.plans-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 32px; text-align: center; }
 
 /* ---------------------------------------------------------------------
    Contato
@@ -647,6 +647,7 @@ main:focus { outline: none; }
 .price { margin-top: 8px; color: var(--ink); font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; }
 .price small { display: block; color: var(--blue); font-size: 0.82rem; letter-spacing: 0; }
 .price-text { margin: 12px 0 22px; color: var(--muted); line-height: 1.65; }
+.managed-price span { color: var(--muted); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; }
 .price-note { max-width: 62em; margin-top: 24px; color: var(--muted); line-height: 1.65; }
 
 .team-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }

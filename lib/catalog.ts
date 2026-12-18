@@ -4,7 +4,7 @@
  * para que cada serviço e cada plano tenha sempre o mesmo nome e as mesmas condições.
  */
 import { securityHref } from "./site-config";
-import { messages, type MessageKey } from "./whatsapp";
+import { managedItPath, messages, type MessageKey } from "./whatsapp";
 
 export type Service = {
   id: string;
@@ -51,6 +51,12 @@ export const services = {
     href: "/suporte-de-ti/service-desk",
     message: "serviceDesk",
   },
+  managedIt: {
+    id: "gestao-de-ti",
+    name: "Gestão de TI e servidores",
+    href: managedItPath,
+    message: "managedIt",
+  },
 } satisfies Record<string, Service>;
 
 const brl = (n: number) => `R$ ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
@@ -65,6 +71,9 @@ export const sitePrices = {
   professional: brl(siteValues.professional),
   landing: brl(siteValues.landing),
 };
+
+/** Preços de entrada do suporte e gestão de TI (mensal, por computador, com valor mínimo). */
+export const managedItPrices = { perComputer: brl(45), minimum: brl(350) };
 
 export type NavGroup = {
   label: string;
@@ -101,6 +110,7 @@ export const supportGroup: NavGroup = {
   href: areas.support.href,
   overview: { label: "Ver Suporte de TI", href: areas.support.href },
   items: [
+    { name: "Gestão de TI e servidores", href: managedItPath },
     { name: "Suporte avulso", href: "/suporte-de-ti#suporte-avulso" },
     { name: "Redes e Wi-Fi", href: "/suporte-de-ti#redes-e-wi-fi" },
     { name: "Instalação e atualização de sistemas", href: "/suporte-de-ti#sistemas-empresariais" },
@@ -382,6 +392,7 @@ export const solutionCategories: SolutionCategory[] = [
     name: areas.support.name,
     href: areas.support.href,
     items: [
+      { name: "Gestão de TI e servidores", text: "Suporte, servidores Windows e Linux, redes e backup todo mês.", href: managedItPath },
       { name: "Atendimento avulso", text: "Para resolver uma falha ou uma instalação específica.", href: "/suporte-de-ti#suporte-avulso" },
       { name: "Instalação e atualização de sistemas", text: "Instalação, atualização e contato com o fornecedor.", href: "/suporte-de-ti#sistemas-empresariais" },
       { name: "Wi-Fi e redes", text: "Internet caindo ou lenta: encontramos a causa e corrigimos.", href: "/suporte-de-ti#redes-e-wi-fi" },
